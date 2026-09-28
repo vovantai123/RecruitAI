@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "recruiter registered; job persisted",
+    "candidate uploaded DOCX, confirmed profile, submitted immutable application",
+    "recruiter decision persisted and read back",
+    "desktop 1440 and mobile 390: no horizontal document overflow"
+  ],
+  "console_errors": [],
+  "job_url": "http://127.0.0.1:5000/jobs/3",
+  "application_url": "http://127.0.0.1:5000/recruitment/applications/3",
+  "live_ai": false,
+  "data": "explicitly synthetic",
+  "time_utc": "20260928102158"
+}
