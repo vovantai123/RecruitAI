@@ -1,6 +1,22 @@
 import pytest
 
 
+@pytest.mark.parametrize('years', ['2019 - 2024', '2010 - 2014', '2019-2024', '2010–2014'])
+def test_redaction_preserves_professional_year_ranges(years):
+    from recruitai.services.ai import redact
+    source = f'Python engineer {years}\nEducation {years}'
+    assert redact(source) == source
+
+
+@pytest.mark.parametrize('phone', ['0901234567', '+84 901 234 567', '(212) 555-0123', '090 123 4567', '090.123.4567'])
+def test_redaction_removes_conventional_phones(phone):
+    from recruitai.services.ai import redact
+    result = redact(f'Python engineer\nPhone: {phone}')
+    assert phone not in result
+    assert '[số đã ẩn]' in result
+    assert 'Python engineer' in result
+
+
 def test_extraction_validation_and_missing_key():
     from recruitai.services.ai import validate_extraction, AIError, extract
     text='Python Flask API'

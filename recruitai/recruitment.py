@@ -1,3 +1,4 @@
+from copy import deepcopy
 from flask import Blueprint, request, render_template, redirect, abort, flash, current_app
 from flask_login import current_user
 from sqlalchemy.exc import IntegrityError
@@ -46,8 +47,8 @@ def detail(aid):
     application=accessible(aid)
     analyses=Analysis.query.filter_by(application_id=aid).order_by(Analysis.id.desc()).all()
     from .services.baseline import similarity
-    from .services.ai import redact
-    text=redact('\n'.join(f'{k}: {v}' for k,v in application.resume_snapshot['profile'].items()),[application.candidate.name,application.candidate.email])
+    from .services.ai import redact, redact_profile
+    text=redact_profile(application.resume_snapshot['profile'],[application.candidate.name,application.candidate.email])
     jd=redact(application.job.description+'\nKỹ năng: '+(application.job.skills or ''))
     baseline=round(similarity(text,jd)*100,2)
     return render_template('analysis.html',application=application,statuses=STATUSES,analyses=analyses,baseline=baseline)
@@ -61,13 +62,14 @@ def analyze(aid):
     if not application.resume_snapshot.get('consent'): abort(400,description='Ứng viên chưa đồng ý gửi hồ sơ cho nhà cung cấp AI.')
     job=application.job
     profile=application.resume_snapshot['profile']
-    text=ai.redact('\n'.join(f'{k}: {v}' for k,v in profile.items()),[application.candidate.name,application.candidate.email])
+    text=ai.redact_profile(profile,[application.candidate.name,application.candidate.email])
     jd=ai.redact(job.description+'\nKỹ năng: '+(job.skills or ''))
-    analysis=Analysis(application_id=aid,jd_snapshot={'id':job.id,'version':job.version,'title':job.title,'description':jd,'criteria':job.criteria},cv_snapshot={'text':text,'version':application.resume_snapshot['version']},model=ai.MODEL,prompt_version=ai.PROMPT_VERSION,status='processing')
+    jd_snapshot=deepcopy({'id':job.id,'version':job.version,'title':job.title,'description':jd,'criteria':job.criteria})
+    analysis=Analysis(application_id=aid,jd_snapshot=jd_snapshot,cv_snapshot={'text':text,'version':application.resume_snapshot['version']},model=ai.MODEL,prompt_version=ai.PROMPT_VERSION,status='processing')
     db.session.add(analysis); db.session.commit()
     try:
-        result=ai.assess(text,jd,job.criteria,current_app.config['OPENAI_API_KEY'])
-        analysis.result={'assessment':result,'score':score(result,job.criteria)}; analysis.status='complete'
+        result=ai.assess(text,jd_snapshot['description'],jd_snapshot['criteria'],current_app.config['OPENAI_API_KEY'])
+        analysis.result={'assessment':result,'score':score(result,jd_snapshot['criteria'])}; analysis.status='complete'
         flash('Đã lưu đánh giá có bằng chứng. Quyết định tuyển dụng vẫn do bạn thực hiện.','success')
     except ai.AIError as e:
         analysis.status='failed'; analysis.error=str(e); flash(str(e),'error')

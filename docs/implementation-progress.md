@@ -28,4 +28,11 @@
 - Playwright thực qua CSRF, tài khoản và dữ liệu tổng hợp; upload → xác nhận → ứng tuyển → quyết định đã lưu và đọc lại.
 - Desktop/mobile screenshots lưu docs/evidence; console không lỗi. Phát hiện mobile CTA wrap, thêm assertion RED, sửa CSS, GREEN.
 - Suite cuối: 14 passed; compileall và migration check pass.
-- API live còn chờ parent cung cấp key/kiểm thử; chưa có dataset nhãn thực. Không tuyên bố các mục này đã hoàn thành.
+- Sau handoff, parent đã chứng minh LIVE combo extraction và `scripts/smoke.py --live-ai` thành công trước sửa review (xem `docs/evidence/smoke.json`). Chưa có dataset nhãn thực.
+
+## Phase 6 — sửa ba lỗi review bằng regression TDD
+- Snapshot JD: RED 1 failed với concurrent edit tại SQLAlchemy after_commit; deep-copy trước commit, dùng snapshot cho cả AI và score → GREEN 1 passed.
+- Redaction năm: RED 3 failed / 9 passed; loại khoảng năm nghề nghiệp khỏi phone match, giữ redaction điện thoại → GREEN 12 passed.
+- Redaction địa chỉ: RED 5 failed / 2 passed; redact value trước prefix, hỗ trợ nhãn thụt lề. Kiểm thử tại boundary extraction/baseline/assessment.
+- Full suite cuối **30 passed in 24.39s**, compileall recruitai/scripts/tests exit 0, git diff --check exit 0 (cảnh báo line endings, không lỗi whitespace).
+- Không chạy lại live AI/browser sau sửa; không dừng/restart server parent-owned port 5000, không đọc `.env`, không đưa evidence đang thay đổi vào commit sửa lỗi.

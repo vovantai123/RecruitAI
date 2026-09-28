@@ -35,10 +35,17 @@ def redact(text, identities=()):
     for identity in sorted((s for s in identities if s),key=len,reverse=True):
         text=re.sub(re.escape(identity),'[đã ẩn]',text,flags=re.I)
     text=re.sub(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}','[email đã ẩn]',text)
-    text=re.sub(r'(?<!\w)(?:\+?\d[\d .()-]{7,}\d)(?!\w)','[số đã ẩn]',text)
+    # A pair of professional years is not a telephone number.
+    text=re.sub(r'(?<!\w)(?:\+?\d[\d .()-]{7,}\d)(?!\w)',
+                lambda match: match[0] if re.fullmatch(r'(?:19|20)\d{2} *- *(?:19|20)\d{2}',match[0]) else '[số đã ẩn]',text)
     text=re.sub(r'https?://\S+','[liên kết đã ẩn]',text)
-    text=re.sub(r'(?im)^(?:họ tên|họ và tên|name|full name|địa chỉ|address|ngày sinh|date of birth|giới tính|gender)\s*[:：].*$', '[thông tin cá nhân đã ẩn]', text)
+    text=re.sub(r'(?im)^[^\S\r\n]*(?:họ tên|họ và tên|name|full name|địa chỉ|address|ngày sinh|date of birth|giới tính|gender)\s*[:：].*$', '[thông tin cá nhân đã ẩn]', text)
     return text
+
+
+def redact_profile(profile, identities=()):
+    # Keep identity labels at the start of a line until redaction is complete.
+    return '\n'.join(f'{key}: {redact(value,identities)}' for key,value in profile.items())
 
 
 def assess(profile_text,jd,weights,key):
