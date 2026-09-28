@@ -29,6 +29,7 @@ class Job(db.Model):
     description = db.Column(db.Text, nullable=False)
     skills = db.Column(db.Text, default='')
     criteria = db.Column(db.JSON, nullable=False)
+    requirements = db.Column(db.JSON, nullable=False, default=list, server_default='[]')
     status = db.Column(db.String(20), default='open', nullable=False)
     version = db.Column(db.Integer, default=1, nullable=False)
     created_at = db.Column(db.DateTime, default=now)

@@ -39,7 +39,12 @@ def applications():
     else: query=query.join(Job).filter(Job.owner_id==current_user.id)
     if request.args.get('job',type=int): query=query.filter(Application.job_id==request.args.get('job',type=int))
     if request.args.get('status') in STATUSES: query=query.filter(Application.status==request.args['status'])
-    return render_template('applications.html',applications=query.order_by(Application.created_at.desc()).all(),statuses=STATUSES)
+    applications=query.order_by(Application.created_at.desc()).all()
+    from .services.ranking import comparison
+    comparisons={a.id:comparison(a,Analysis.query.filter_by(application_id=a.id).order_by(Analysis.id.desc()).all()) for a in applications}
+    if current_user.role=='recruiter':
+        applications.sort(key=lambda a:(a.job_id, comparisons[a.id]['total'] is None, -(comparisons[a.id]['total'] or 0), a.id))
+    return render_template('applications.html',applications=applications,statuses=STATUSES,comparisons=comparisons)
 
 @bp.get('/applications/<int:aid>')
 @roles('candidate','recruiter')
@@ -64,17 +69,36 @@ def analyze(aid):
     profile=application.resume_snapshot['profile']
     text=ai.redact_profile(profile,[application.candidate.name,application.candidate.email])
     jd=ai.redact(job.description+'\nKỹ năng: '+(job.skills or ''))
-    jd_snapshot=deepcopy({'id':job.id,'version':job.version,'title':job.title,'description':jd,'criteria':job.criteria})
-    analysis=Analysis(application_id=aid,jd_snapshot=jd_snapshot,cv_snapshot={'text':text,'version':application.resume_snapshot['version']},model=ai.MODEL,prompt_version=ai.PROMPT_VERSION,status='processing')
+    jd_snapshot=deepcopy({'id':job.id,'version':job.version,'title':job.title,'description':jd,'criteria':job.criteria,'requirements':[{**r,'text':ai.redact(r['text'])} for r in (job.requirements or [])]})
+    analysis=Analysis(application_id=aid,jd_snapshot=jd_snapshot,cv_snapshot={'text':text,'version':application.resume_snapshot['version']},model=ai.MODEL,prompt_version='requirements-v2' if job.requirements else ai.PROMPT_VERSION,status='processing')
     db.session.add(analysis); db.session.commit()
     try:
-        result=ai.assess(text,jd_snapshot['description'],jd_snapshot['criteria'],current_app.config['OPENAI_API_KEY'])
-        analysis.result={'assessment':result,'score':score(result,jd_snapshot['criteria'])}; analysis.status='complete'
+        if jd_snapshot['requirements']:
+            from .services.requirements import aggregate
+            result=ai.assess_individual(text,jd_snapshot['description'],jd_snapshot['requirements'],current_app.config['OPENAI_API_KEY'])
+            total=aggregate(result,jd_snapshot['requirements'])
+        else:
+            result=ai.assess(text,jd_snapshot['description'],jd_snapshot['criteria'],current_app.config['OPENAI_API_KEY'])
+            total=score(result,jd_snapshot['criteria'])
+        analysis.result={'assessment':result,'score':total}; analysis.status='complete'
         flash('Đã lưu đánh giá có bằng chứng. Quyết định tuyển dụng vẫn do bạn thực hiện.','success')
     except ai.AIError as e:
         analysis.status='failed'; analysis.error=str(e); flash(str(e),'error')
     audit('analysis.'+analysis.status,analysis.id); db.session.commit()
     return redirect(f'/recruitment/applications/{aid}')
+
+@bp.get('/applications/<int:aid>/download')
+@roles('recruiter')
+def download(aid):
+    from flask import send_from_directory
+    application=db.get_or_404(Application,aid)
+    if application.job.owner_id != current_user.id: abort(403)
+    resume=db.get_or_404(Resume,application.resume_id)
+    if resume.owner_id != application.candidate_id: abort(403)
+    response=send_from_directory(current_app.config['UPLOAD_FOLDER'],resume.stored_name,as_attachment=True,download_name=resume.original_name)
+    audit('application.download',aid); db.session.commit()
+    return response
+
 
 @bp.post('/applications/<int:aid>/status')
 @roles('recruiter')

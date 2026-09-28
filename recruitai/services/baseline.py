@@ -20,10 +20,28 @@ def extraction_metrics(expected,predicted):
 
 
 def ranking_metrics(relevance,k=5):
-    if not relevance or any(type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<=5 for v in relevance): raise ValueError('Nhãn relevance phải là số hữu hạn từ 0 đến 5.')
+    if k!=5 or len(relevance)<5 or any(type(v) is not int or not 0<=v<=3 for v in relevance): raise ValueError('Nhãn phải là số nguyên 0–3; mỗi nhóm cần ít nhất 5 hồ sơ; k=5.')
     def dcg(values): return sum((2**v-1)/math.log2(i+2) for i,v in enumerate(values[:k]))
     ideal=dcg(sorted(relevance,reverse=True))
-    return {f'ndcg@{k}':dcg(relevance)/ideal if ideal else 0.0,f'precision@{k}':sum(v>0 for v in relevance[:k])/k}
+    return {f'ndcg@{k}':dcg(relevance)/ideal if ideal else 0.0,f'precision@{k}':sum(v>=2 for v in relevance[:k])/k}
+
+
+def research_baseline(development_corpus, groups):
+    if not isinstance(development_corpus,list) or not development_corpus or any(not isinstance(t,str) or not t.strip() for t in development_corpus):
+        raise ValueError('Cần corpus phát triển cố định, không fit trên cặp kiểm thử.')
+    if not isinstance(groups,list) or not groups: raise ValueError('Cần nhóm JD kiểm thử.')
+    vectorizer=TfidfVectorizer(ngram_range=(1,2),strip_accents='unicode').fit(development_corpus)
+    results=[]
+    for group in groups:
+        candidates=group['candidates']
+        ranking_metrics([c['label'] for c in candidates])
+        ids=[c['id'] for c in candidates]
+        if any(not isinstance(i,str) or not i for i in ids) or len(set(ids))!=len(ids): raise ValueError('Mã ứng viên phải duy nhất trong nhóm.')
+        matrix=vectorizer.transform([group['jd']]+[c['text'] for c in candidates])
+        values=cosine_similarity(matrix[1:],matrix[0]).ravel()
+        order=sorted(range(len(candidates)),key=lambda i:(-float(values[i]),ids[i]))
+        results.append({'candidate_ids':[ids[i] for i in order], 'metrics':ranking_metrics([candidates[i]['label'] for i in order])})
+    return {'fit_scope':'development_corpus','tie_rule':'candidate_id ascending','development_documents':len(development_corpus),'groups':results,'ranking':{k:sum(r['metrics'][k] for r in results)/len(results) for k in ('ndcg@5','precision@5')}}
 
 
 def evaluate(dataset):

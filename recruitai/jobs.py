@@ -37,6 +37,9 @@ def edit(jid=None):
     if request.method=='POST':
         data = {key: request.form.get(key,'').strip() for key in ('title','company','location','description','skills')}
         try:
+            import json
+            from .services.requirements import validate_requirements
+            requirements=validate_requirements(json.loads(request.form.get('requirements_json','[]') or '[]'))
             criteria = {key:int(request.form.get(key+'_weight','0')) for key in ('skills','experience','education')}
             if sum(criteria.values())!=100 or any(v<0 or v>100 for v in criteria.values()): raise ValueError()
             if any(not data[k] or len(data[k])>150 for k in ('title','company','location')) or not 20<=len(data['description'])<=20000 or len(data['skills'])>2000: raise ValueError()
@@ -48,6 +51,7 @@ def edit(jid=None):
         else:
             for key,value in data.items(): setattr(job,key,value)
             job.criteria=criteria; job.version+=1
+        job.requirements=requirements
         db.session.flush(); audit('job.save',job.id); db.session.commit()
         flash('Đã lưu vị trí tuyển dụng.','success')
         return redirect(f'/jobs/{job.id}')

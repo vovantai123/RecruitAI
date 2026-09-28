@@ -30,6 +30,16 @@
 - Suite cuối: 14 passed; compileall và migration check pass.
 - Sau handoff, parent đã chứng minh LIVE combo extraction và `scripts/smoke.py --live-ai` thành công trước sửa review (xem `docs/evidence/smoke.json`). Chưa có dataset nhãn thực.
 
+## Phase 7 — proposal/UI alignment (current implementation)
+- Read original Word proposal and historical UI audit/source; confirmed missing queue ranking, individual mandatory/preferred requirements, original recruiter downloads and evaluation protocol mismatch.
+- RED queue ordering + download: 2 failures (chronological order / HTTP 404), then 2 passed. RED requirement contract missing module, job persistence missing attribute and integration missing provider payload; implemented strict contract, additive migration, snapshots, combo adapter and backend aggregation. Requirement/workflow suite: 11 passed.
+- RED protocol: Precision@5 was 0.6 instead of 0.4, fixed development baseline missing; implemented integer labels 0–3, >=2 positive, >=5 per group and development-only TF-IDF fitting.
+- RED UI contract missing clear metric labels; added extraction states, full-width analysis, original download link, active nav and cards. Tests cover latest applicable/unknown/failed/stale ranking semantics, ownership and source/schema validation.
+- Final full suite: **39 passed in 39.92s**. compileall recruitai/scripts/tests/migrations exit 0; git diff --check exit 0 (line-ending warnings only).
+- Migration upgrade to `20260928_requirements` succeeded, db check no drift. SQLite backup: `E:/Hermes/cache/scratch/recruitai-before-requirements.db`. Compared all existing business rows and old job columns: unchanged; all six old jobs default []. Did not restart parent port 5000.
+- New contract tests stub only provider boundary, never production AI results. No fresh live AI or browser capture; current templates verified through Flask client, not visually certified.
+- Details, limitations and stale generated-document handoff: `docs/alignment-changes.md`. Skill normalization and overlapping-date union remain missing; JSON requirement editor is functional but technical. No embedding/data/research accuracy claims.
+
 ## Phase 6 — sửa ba lỗi review bằng regression TDD
 - Snapshot JD: RED 1 failed với concurrent edit tại SQLAlchemy after_commit; deep-copy trước commit, dùng snapshot cho cả AI và score → GREEN 1 passed.
 - Redaction năm: RED 3 failed / 9 passed; loại khoảng năm nghề nghiệp khỏi phone match, giữ redaction điện thoại → GREEN 12 passed.
