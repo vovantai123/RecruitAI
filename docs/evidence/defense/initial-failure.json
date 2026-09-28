@@ -1,0 +1,61 @@
+{
+  "live_ai": true,
+  "synthetic": true,
+  "screenshots": [
+    "desktop-editor.png",
+    "mobile-editor.png",
+    "desktop-result.png",
+    "mobile-result.png",
+    "mobile-queue.png",
+    "desktop-queue.png",
+    "desktop-stale.png"
+  ],
+  "console_errors": [],
+  "time_utc": "20260928111643",
+  "job_url": "http://127.0.0.1:5001/jobs/7",
+  "browser_submission_readback": [
+    {
+      "id": "r1",
+      "text": "Python",
+      "kind": "mandatory",
+      "weight": 70,
+      "applicable": true
+    },
+    {
+      "id": "r2",
+      "text": "AWS certification",
+      "kind": "preferred",
+      "weight": 30,
+      "applicable": true
+    },
+    {
+      "id": "r3",
+      "text": "SQL",
+      "kind": "preferred",
+      "weight": 20,
+      "applicable": false
+    }
+  ],
+  "application_url": "http://127.0.0.1:5001/recruitment/applications/7",
+  "analysis": {
+    "id": 3,
+    "status": "failed",
+    "prompt_version": "requirements-v2",
+    "model": "combo",
+    "error": "Bằng chứng JD không hợp lệ.",
+    "result": null
+  },
+  "download": {
+    "owner": 200,
+    "byte_identical": true,
+    "candidate_other_anonymous": [
+      403,
+      403,
+      302
+    ],
+    "sha256": "f73fc8f01c1b1080d8ca4ce2dbd59217cab9baa6750218c409fa6c5b8cceff09"
+  },
+  "queue_before_edit": "Hàng đợi ứng viên\n\nXếp theo từng JD, điểm AI đủ dữ liệu giảm dần; đồng điểm theo mã đơn tăng dần. Không xếp hạng kết quả lỗi thời hoặc chưa đủ dữ liệu. Không so sánh điểm giữa các JD.\n\nTrạng thái\nTất cả\nĐã nộp\nĐang xem xét\nVào danh sách ngắn\nMời phỏng vấn\nĐược chọn\nChưa phù hợp\nLọc\n[MÔ PHỎNG] Requirements-v2 defense\n\n[MÔ PHỎNG] Defense candidate\n\n28/09/2026 · Đã nộp\n\nĐiểm AI: — · Chưa có kết quả hợp lệ\n\nXem hồ sơ →",
+  "queue_after_edit": "Hàng đợi ứng viên\n\nXếp theo từng JD, điểm AI đủ dữ liệu giảm dần; đồng điểm theo mã đơn tăng dần. Không xếp hạng kết quả lỗi thời hoặc chưa đủ dữ liệu. Không so sánh điểm giữa các JD.\n\nTrạng thái\nTất cả\nĐã nộp\nĐang xem xét\nVào danh sách ngắn\nMời phỏng vấn\nĐược chọn\nChưa phù hợp\nLọc\n[MÔ PHỎNG] Requirements-v2 defense\n\n[MÔ PHỎNG] Defense candidate\n\n28/09/2026 · Đã nộp\n\nĐiểm AI: — · Chưa có kết quả hợp lệ\n\nXem hồ sơ →",
+  "stale_verified": false
+}

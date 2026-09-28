@@ -1,0 +1,131 @@
+RECRUITAI — HƯỚNG DẪN TRÌNH BÀY
+Xây dựng hệ thống tuyển dụng thông minh ứng dụng AI trong phân tích CV và đánh giá mức độ phù hợp của ứng viên
+Bản đối chiếu hiện thực 28/09/2026. Nguyên mẫu có kiểm chứng, chưa hoàn thành nghiên cứu. Sinh viên/GVHD: ........................................
+
+A. KIẾN TRÚC VÀ THUẬT TOÁN
+Flask Blueprints, Jinja, CSS/JavaScript, SQLAlchemy, SQLite mặc định, Alembic/Flask-Migrate, Waitress loopback. Không có React/FastAPI/embedding cục bộ trong luồng chạy.
+Consent riêng cho extraction và assessment. AI thực tế gửi dữ liệu chuyên môn đã redaction tới provider ngoài; thủ công không cần API. Redaction không bảo đảm ẩn danh; không gửi khóa tới frontend hay tài liệu.
+Snapshot CV/consent khi nộp, JD/tiêu chí khi phân tích; bản cũ không đổi khi chỉnh hồ sơ/JD. Bỏ consent sau không thu hồi đơn cũ. Nhà tuyển dụng sở hữu JD được tải tệp gốc nếu ownership đúng, có audit; CV gắn đơn không xóa được. Chưa có vòng đời xóa toàn tài khoản/thu hồi lịch sử.
+Requirements-v2: mỗi ID có met, not_met hoặc unknown; bắt buộc trích CV khi met/not_met và trích nội dung yêu cầu JD. Thiếu dữ liệu phải unknown. Validator kiểm tra chuỗi có trong nguồn, không kiểm chứng entailment, sự thật hay thiên lệch.
+Với tập áp dụng A: D=Σwᵢ; L=100×Σ(wᵢ cho met)/D; U=L+100×Σ(wᵢ cho unknown)/D. Mục applicable=false không vào D. total=L nếu không có trọng số unknown, ngược lại null; làm tròn 2 chữ số. known_weight là tỷ trọng có trạng thái biết, không là độ tin cậy. mandatory không tự động loại.
+Legacy requirements=[]: ba nhóm skills/experience/education, trọng số tổng 100 (mặc định 50/30/20), điểm AI 0–100 hoặc null. Backend tính L=Σaᵢwᵢ/100 cho nhóm biết; U=L+trọng số nhóm null. Không tái chuẩn hóa trọng số legacy. Dự án gộp experience, chứng chỉ gộp education. Chưa có thành phần ngữ nghĩa riêng.
+Queue recruiter nhóm theo JD, total đầy đủ giảm dần, hòa điểm mã đơn tăng dần. Chọn completed mới nhất khớp JD/CV; failed sau không xóa valid, unknown mới thay known cũ. Unknown/stale/chưa phân tích không xếp hạng; không so giữa JD.
+Baseline UI fit TF-IDF unigram/bigram trên mỗi cặp profile snapshot/JD hiện tại; baseline nghiên cứu fit một lần trên development_corpus rồi transform test, tie candidate ID. Không đánh đồng hai baseline. scripts/evaluate.py yêu cầu input có extraction/ranking/development_corpus/baseline_groups.
+Giao thức helper đã đúng nhãn nguyên 0–3, positive>=2, k=5, nhóm >=5; nDCG dùng gain 2^r−1, discount log2. Người nghiên cứu vẫn cần đủ pool, split theo người/JD, loại trùng, khóa test, hai người chấm độc lập một phần, báo cáo bất đồng và số mẫu.
+Chưa có báo cáo extraction theo trường trên dữ liệu thật, so sánh phương pháp trên cùng pool, ablation, latency từng bước, fairness hay kiểm tra bất biến điểm đủ mạnh. Không thể ablate embedding chưa có.
+
+B. THAO TÁC GIAO DIỆN
+/jobs/new hoặc edit: thêm hàng yêu cầu, nhập nguyên văn và chọn bắt buộc/ưu tiên, trọng số, áp dụng. Trọng số được chuẩn hóa chỉ cho nhánh yêu cầu. Xóa hết sẽ dùng legacy ba nhóm. Dữ liệu lỗi được server trả về để sửa, không âm thầm bỏ.
+/candidates/resumes: đọc text chưa phải extraction. Nhập 5 nhóm thủ công hoặc consent extraction; xem lại rồi xác nhận. Bằng chứng extraction cũ không chứng minh nội dung sửa tay. Consent phân tích nằm trong snapshot đơn.
+/recruitment/applications: queue có nhóm JD, thứ tự total giảm dần; bộ lọc giữ job. Unknown không gán 0, stale không xếp. Một fixture không chứng minh chất lượng ranking; tests riêng kiểm tra thứ tự/tie/failed-history.
+/applications/<id>: baseline từ vựng, điểm tổng có trọng số và tỷ trọng đủ dữ liệu là ba thứ khác nhau. Analysis toàn chiều rộng dưới profile/quyết định. Xem từng quote và snapshot trước quyết định; không coi quote hợp lệ là suy luận đúng.
+Tải CV gốc qua route recruiter có kiểm tra chủ JD/ứng viên; tệp có thể chứa dữ liệu cá nhân. Ghi chú lưu trên trang cho ứng viên, không gửi email. Người tuyển dụng tự cập nhật trạng thái.
+Đọc kết quả legacy và requirements-v2 theo đúng prompt_version. “80 điểm kỹ năng” legacy do provider đề xuất; “met” v2 được backend chuyển 1. Hai cách không phải cùng rubric đã hiệu chuẩn.
+
+C. MA TRẬN CAM KẾT GỐC — KHÔNG XÓA NGHĨA VỤ
+T01 • §3.3 — React / FastAPI / PostgreSQL
+THAY ĐỔI: Flask + Jinja, SQLite mặc định; Waitress local. Không có React/FastAPI trong luồng thực tế. Cần giảng viên duyệt thay đổi.
+Dấu vết: recruitai/__init__.py; templates/; run.py
+T02 • §3.3, §4 — Sentence Transformers, embedding đa ngôn ngữ, đối sánh ngữ nghĩa riêng
+CHƯA CÓ pipeline embedding cục bộ. AI là chat/completions qua provider; combo chỉ là alias, chưa biết mô hình nền. Không có thí nghiệm chọn mô hình tiếng Việt.
+Dấu vết: services/ai.py:5–7,24–29,51–59
+T03 • §2, §5 — Ba vai trò; đăng tin → nộp → phân tích → quyết định
+ĐÃ CÓ luồng ứng viên/nhà tuyển dụng/admin. Xác nhận hồ sơ thủ công, gửi đơn và quyết định hoạt động; AI có consent. Đây là hoàn thành nghiệp vụ, không phải độ chính xác.
+Dấu vết: auth.py; jobs.py; candidates.py; recruitment.py; tests/test_workflows.py
+T04 • §2, §3.3 — Trích xuất liên hệ, học vấn, kỹ năng, kinh nghiệm, dự án, chứng chỉ
+MỘT PHẦN: 5 nhóm chuyên môn; không có trường trích xuất liên hệ. Liên hệ tài khoản không tương đương liên hệ CV. Có API trích xuất và sửa thủ công; smoke live chỉ đánh giá, không kiểm chứng live extraction.
+Dấu vết: services/ai.py:FIELDS; candidates.py:54–69; scripts/smoke.py:46–61
+T05 • §3.3, §4 — Danh mục kỹ năng, từ đồng nghĩa, chuẩn hóa để đối sánh
+MỘT PHẦN: admin thêm/xóa tên Skill, chưa nối vào extraction/scoring. Không có từ điển alias/ontology, bộ chuẩn hóa kỹ năng có kiểm chứng.
+Dấu vết: admin.py:30–41; models.py:78–80; services/ai.py
+T06 • §3.3 — Loại chồng lấn thời gian làm việc
+CHƯA CÓ thuật toán phân tích khoảng thời gian và hợp các khoảng. Regex chỉ bảo toàn một số chuỗi năm khi che số điện thoại; không tính số năm chống trùng.
+Dấu vết: services/ai.py:redact; services/scoring.py
+T07 • §2, §4 — Bộ tiêu chí, điều kiện bắt buộc, ba trạng thái cho từng yêu cầu
+ĐÃ CÓ bộ nhập theo hàng: nội dung, bắt buộc/ưu tiên, trọng số, áp dụng, thêm/xóa. AI trả met/not_met/unknown theo ID; không tự tách JD, không tự loại.
+Dấu vết: static/app.js; services/requirements.py; tests/test_requirement_editor.py
+T08 • §4 — 4 thành phần gồm ngữ nghĩa riêng; tự chuẩn hóa tiêu chí không áp dụng
+THAY ĐỔI: requirements-v2 tổng hợp trạng thái từng yêu cầu, loại mục không áp dụng và chuẩn hóa trọng số còn lại. Chưa có thành phần embedding/ngữ nghĩa riêng. requirements=[] giữ ba nhóm legacy.
+Dấu vết: services/requirements.py; services/scoring.py
+T09 • §4 — Điểm thành phần, tổng, khoảng điểm khi thiếu
+ĐÃ CÓ khoảng điểm: legacy nhận điểm nhóm; v2 ánh xạ met=1, not_met=0, unknown=[0,1]. Total=null khi còn trọng số chưa rõ. Trọng số chưa hiệu chỉnh; khoảng không phải khoảng tin cậy.
+Dấu vết: services/scoring.py; services/requirements.py
+T10 • §2, §4 — Bằng chứng từ CV và JD; không tự bổ sung
+ĐÃ CÓ kiểm tra trích dẫn CV/profile và nội dung yêu cầu JD cho requirements-v2; legacy chỉ CV. Chỉ xác minh chuỗi có trong nguồn, không xác minh ngữ nghĩa hay sự thật. Sửa tay chưa bị ràng buộc CV gốc.
+Dấu vết: services/requirements.py; services/ai.py
+T11 • §2, §5 — Lưu phiên bản CV/JD/bộ tiêu chí
+ĐÃ CÓ snapshot hồ sơ/consent khi nộp; JD + trọng số được chụp khi phân tích, không phải khi nộp đơn. Lịch sử model alias/prompt; cảnh báo JD cũ. Snapshot là bảo toàn tại tầng ứng dụng, không phải lưu trữ chống sửa ở cấp quản trị DB.
+Dấu vết: recruitment.py:24–25,67–72; models.py; analysis.html
+T12 • §2, §4 — Xếp hạng ứng viên; nDCG@5 / Precision@5
+ĐÃ CÓ xếp theo JD, điểm đầy đủ giảm dần, đồng điểm mã đơn tăng dần. Completed mới nhất khớp phiên bản JD/CV được dùng; failed sau không xóa kết quả tốt, unknown mới thay known cũ. Unknown/stale/absent không xếp hạng. Chưa đo chất lượng trên tập nhãn.
+Dấu vết: services/ranking.py; recruitment.py; tests/test_alignment.py
+T13 • §3.2 — 100–150 CV, 15–20 JD, khoảng 300 cặp gán nhãn
+CHƯA CÓ bộ dữ liệu thực được gán nhãn và đánh giá. Đây vẫn là quy mô mục tiêu, không phải dữ liệu đã thu. Fixture/smoke là tổng hợp.
+Dấu vết: docs/final-verification.md; docs/evidence/smoke.json
+T14 • §3.4, §4 — Chia phát triển/kiểm thử theo người và JD, nhãn 0–3, hai người gán nhãn
+CHƯA CÓ tập cố định, chống trùng/chống rò rỉ, đánh giá bất đồng, hướng dẫn nhãn thực thi hay độ đồng thuận. Không suy ra hoàn thành từ unit test.
+Dấu vết: scripts/evaluate.py; tests/test_evaluation.py
+T15 • §2, §4 — TF–IDF + cosine làm đường cơ sở so sánh
+ĐÃ CÓ baseline UI fit từng cặp và baseline nghiên cứu fit một lần development_corpus rồi transform test; hòa điểm candidate ID. Split và chống rò rỉ do người thực nghiệm bảo đảm. Chưa có kết quả so sánh.
+Dấu vết: services/baseline.py; scripts/evaluate.py
+T16 • §4 — Precision@5 với nhãn ≥2; nhóm ít nhất 5; nhãn 0–3
+ĐÃ SỬA: nhãn nguyên 0–3, positive>=2, k=5, nhóm >=5; nhóm ngắn bị từ chối. nDCG gain=2^r−1, log2 discount. Helper không chứng minh pool/nhãn/split hợp lệ.
+Dấu vết: services/baseline.py:ranking_metrics; tests/test_alignment.py
+T17 • §4 — Đánh giá trích xuất từng trường; so sánh TF–IDF/ngữ nghĩa/kết hợp, ablation
+MỘT PHẦN: extraction strip/casefold/set và macro; research baseline sinh ranking TF-IDF. Chưa báo cáo theo trường, chưa chạy phương pháp đề xuất cùng pool, chưa thực nghiệm/ablation, chưa có embedding.
+Dấu vết: services/baseline.py; scripts/evaluate.py
+T18 • §4 — Đo thời gian từng bước, cấu hình, cache; kiểm tra đổi tên và công bằng
+CHƯA CÓ nghiên cứu latency theo giai đoạn hay kiểm tra bất biến điểm/công bằng trên tập CV. Test che dữ liệu không thay thế kiểm tra công bằng. Thời gian pytest không là latency AI.
+Dấu vết: tests/test_ai.py; test_review_regressions.py; docs/final-verification.md
+T19 • §3.3, §3.4 — Tải CV cho chủ và nhà tuyển dụng; hỗ trợ xóa hồ sơ; nhật ký truy cập
+MỘT PHẦN: chủ CV tải gốc; recruiter sở hữu JD tải CV của đơn nếu ownership resume/candidate khớp; tải thành công có audit. Chưa log mọi lượt xem, chưa xóa tài khoản/thu hồi consent lịch sử; CV có đơn bị chặn xóa.
+Dấu vết: recruitment.py:download; candidates.py; tests/test_alignment.py
+T20 • §3.2 — PDF text/DOCX; không OCR trong cốt lõi
+ĐÃ CÓ đọc text, giới hạn 10 MB/40.000 ký tự; PDF tối đa 100 trang; DOCX giới hạn giải nén. Chưa bảo đảm giữ đúng thứ tự bố cục phức tạp. OCR đã nằm ngoài phạm vi gốc, không phải thiếu mới.
+Dấu vết: services/documents.py; tests/test_documents.py
+T21 • §3.3, §3.4 — Không bắt buộc gửi CV ra ngoài; giảm dữ liệu nhạy cảm
+MỘT PHẦN: nghiệp vụ thủ công không cần provider, nhưng nút AI thực tế phải gửi dữ liệu ra provider. Redaction giảm rủi ro, không bảo đảm ẩn danh. Consent là snapshot, không tự thu hồi các đơn cũ.
+Dấu vết: services/ai.py; candidates.py; recruitment.py:62–66
+T22 • §4, §5 — Kiểm thử chức năng/phân quyền và khả năng vận hành
+ĐÃ KIỂM TRA: 41 tests, compileall, migration drift sạch. Live requirements-v2 combo: quote validation, điểm lưu, unknown/stale, tải có quyền, desktop/mobile. Lần đầu lỗi JD quote; sửa prompt chứ không nới validator. Không là accuracy/production-ready.
+Dấu vết: docs/defense-verification.md; docs/evidence/defense/verification.json
+
+D. BẰNG CHỨNG VÀ GIỚI HẠN
+Đã có nguyên mẫu local, quyền sở hữu/CSRF, upload, xác nhận, snapshot, gọi AI, kiểm tra bằng chứng, tổng hợp điểm, queue và quyết định thủ công. Bộ test mới: 41 passed in 52.37s; compileall sạch; flask db check: No new upgrade operations detected. Không là benchmark hay accuracy.
+Live requirements-v2 trên CV/JD tổng hợp: đơn #8, analysis #4, combo, complete. Python met, AWS certification unknown, SQL met nhưng không áp dụng. Backend lưu L=70, U=100, total=null, known_weight=70. Quote validation và tính lại từ snapshot khớp. Queue trước sửa JD là chưa đủ dữ liệu; sau sửa là lỗi thời.
+Lần gọi đầu đơn #7 failed vì provider trích câu JD thay vì nội dung requirement. Probe thật xác nhận nguyên nhân; sửa prompt để chỉ rõ nguồn quote, không nới validator. Lần sau thành công không bảo đảm mọi lần sau hay độ chính xác.
+Bằng chứng: docs/evidence/defense/verification.json và initial-failure.json, provider-probe.json; scripts/defense_verify.py. Browser 1440×1000/390×844, lưu form và tải lại đúng; tải gốc byte-identical cho chủ JD, candidate/recruiter khác 403, anonymous 302. Không gọi live extraction trong lượt này.
+Còn phải bàn giao nghiên cứu theo cam kết: dữ liệu hợp pháp và nhãn, split, hướng dẫn nhãn, kết quả so sánh, lỗi, thời gian và giới hạn. Snapshot/consent/audit là hỗ trợ vận hành, không là đóng góp thuật toán mới.
+Không có accuracy/F1/nDCG/Precision@5 thực nghiệm thực; không có bằng chứng combo tốt hơn TF-IDF; không có SLA, fairness hay production security certification. Live extraction chưa được lượt E2E này phủ. Mô hình nền sau combo chưa biết.
+Provider dùng temperature=0, response_format=json_object, timeout connect/read=(10,90), không tools/auto retry. Không bảo đảm output tái lập hay toàn request chính xác 100 giây. Key server-side, không mở .env khi trình chiếu.
+
+E. KỊCH BẢN DEMO
+Bản mới phục vụ http://127.0.0.1:5001; port5000 có thể còn bản cũ, cần parent restart nếu muốn dùng. Chỉ dùng dữ liệu MÔ PHỎNG. Không mở khóa, password hay .env trên màn hình.
+Tạo JD với Python mandatory 70, AWS certification preferred 30, SQL không áp dụng 20. Nhập CV tổng hợp có Python SQL, để certification trống. Xác nhận consent, nộp đơn, mở recruiter và phân tích. Không hứa trước AI sẽ cho đúng trạng thái.
+Đọc quote CV và yêu cầu, chỉ ra total chưa có nếu unknown. Giải thích khoảng không là xác suất; mở queue xem chưa xếp hạng. Sửa JD rồi tải lại để thấy stale; lịch sử giữ snapshot cũ. Muốn kết quả current phải phân tích lại.
+Đổi trạng thái và ghi chú là quyết định con người. Tải CV chỉ khi có quyền. Khi API lỗi, hiển thị failed thật và không có điểm; có thể mở lịch sử nhưng phải nói là lần cũ. Không dùng hard-code/mocks làm live result.
+Mở matrix C để trả lời phạm vi hoàn thành; chỉ ra normalization, overlap, nghiên cứu dữ liệu và embedding còn thiếu.
+
+F. CÂU HỎI BẢO VỆ
+AI nào? Alias combo qua provider tương thích OpenAI; chưa biết model nền, không tự huấn luyện.
+Đóng góp? Tích hợp nguyên mẫu, adapter, validation nguồn, tổng hợp thiếu dữ liệu, snapshot, quyền và kiểm thử; chưa chứng minh thuật toán mới hay hiệu quả tuyển dụng.
+Bắt buộc nghĩa là tự loại? Không. Đây là nhãn yêu cầu và trạng thái bằng chứng; quyết định do recruiter.
+Có quote là đúng? Không. Validator chỉ kiểm tra substring; không chứng minh entailment, CV thật hay quyết định công bằng.
+Ranking đã có chưa? Có thứ tự operational theo JD/score/tie và stale/unknown; chưa có chất lượng ranking trên tập nhãn. Metric đúng công thức không thay thế dataset.
+TF-IDF fit ở đâu? UI fit mỗi cặp; research helper fit development corpus và transform test. Chưa có so sánh cùng pool với phương pháp đề xuất.
+41 tests có phải accuracy 100%? Không; kiểm thử phần mềm dùng dữ liệu tổng hợp và mock boundary ở unit test, riêng evidence E2E ghi rõ gọi thật.
+300 cặp ở đâu? Mục tiêu gốc chưa thực hiện. Phải thu có phép, gán nhãn và khóa test trước báo cáo.
+Vì sao thay stack? Hiện thực Flask/Jinja/SQLite khác định hướng gốc; công khai và xin GVHD chấp thuận, không nói React/FastAPI đã có.
+Chuẩn hóa kỹ năng/chống trùng thời gian? Skill chỉ lưu tên, chưa alias pipeline; prompt nhắc overlap không phải thuật toán hợp khoảng. Còn thiếu.
+Đã hoàn thành toàn bộ? Chưa. Nguyên mẫu và nhiều kiểm soát đã chạy, nghiên cứu và một số xử lý chuyên môn chưa có.
+
+G. CHECKLIST BÀN GIAO
+Điền thông tin bìa; gửi GVHD ma trận T01–T22 và thay đổi phương pháp. Không đổi cam kết thành kết quả bằng sửa Word.
+Kiểm tra server phiên bản mới, consent, fixture mô phỏng, API; không lộ key. Bản ghi lịch sử #8 đã stale sau kiểm thử có chủ ý; không gọi đó là đánh giá JD hiện tại.
+Đọc đúng hai công thức legacy/v2 và hai baseline. Không gọi interval là confidence hay coverage là xác suất. Không nói đã dùng embedding, model nền xác định hoặc dữ liệu thật chưa có.
+Để tái chạy: scripts/defense_verify.py tạo account/CV/JD tổng hợp mới và gọi provider thật, có chi phí; không log credentials. Bộ test không gọi provider thật. verify_documents.py kiểm tra package/render/text/cover; LibreOffice xuất PDF.
+Nguồn: đề cương gốc, approved design, alignment-changes, source/tests và evidence mới. Audit UI cũ là lịch sử trước sửa, không phải kết luận hiện tại. Không sửa dữ liệu có sẵn để làm đẹp kết quả.
+[1] Reimers, N. và Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. EMNLP-IJCNLP, tr. 3982–3992. DOI: 10.18653/v1/D19-1410. https://aclanthology.org/D19-1410/ — cơ sở liên quan, chưa triển khai.
+[2] Nguyen, D. Q. và Nguyen, A. T. (2020). PhoBERT: Pre-trained language models for Vietnamese. Findings of EMNLP 2020, tr. 1037–1042. DOI: 10.18653/v1/2020.findings-emnlp.92. https://aclanthology.org/2020.findings-emnlp.92/ — nền tảng NLP tiếng Việt, không phải model đang dùng.
+[3] NIST (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1. https://doi.org/10.6028/NIST.AI.100-1 — định hướng quản lý rủi ro, không chứng nhận RecruitAI tuân thủ.
+[4] scikit-learn. TfidfVectorizer; cosine_similarity, tài liệu API. https://scikit-learn.org/stable/ — API: sklearn.feature_extraction.text.TfidfVectorizer; sklearn.metrics.pairwise.cosine_similarity — thư viện đường cơ sở thực tế.

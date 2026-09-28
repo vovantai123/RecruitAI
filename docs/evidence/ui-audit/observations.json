@@ -1,0 +1,903 @@
+{
+  "pages": [
+    {
+      "name": "desktop-home",
+      "url": "http://127.0.0.1:5000/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nĐăng nhập\nTạo tài khoản\nTUYỂN DỤNG DỰA TRÊN BẰNG CHỨNG\nĐúng năng lực.\nRõ cơ hội.\n\nViệc làm phù hợp bắt đầu từ việc hiểu nhau. Kết nối hồ sơ với yêu cầu thực tế — có bằng chứng, không phỏng đoán.\n\nKhám phá việc làm →\nTôi muốn tuyển dụng\nMỘT QUY TRÌNH MINH BẠCH\nHồ sơ của bạn,\nquyền chủ động của bạn.\n01 / Kiểm tra hồ sơ\n\nĐọc và chỉnh sửa nội dung CV trước khi ứng tuyển.\n\n02 / Hiểu sự phù hợp\n\nĐối chiếu kỹ năng, kinh nghiệm và học vấn với yêu cầu vị trí.\n\n03 / Theo dõi quyết định\n\nTrạng thái ứng tuyển rõ ràng. Nhà tuyển dụng luôn là người quyết định.\n\nPhân tích AI chỉ thực hiện khi bạn đồng ý chia sẻ nội dung chuyên môn với nhà cung cấp.\n\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Tạo tài khoản",
+            "w": 126.453125,
+            "h": 44
+          },
+          {
+            "text": "Khám phá việc làm →",
+            "w": 175.921875,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "Phân tích AI chỉ thực hiện khi bạn đồng ý chia sẻ nội dung chuyên môn với nhà cung cấp.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile-home",
+      "url": "http://127.0.0.1:5000/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nĐăng nhập\nTạo tài khoản\nTUYỂN DỤNG DỰA TRÊN BẰNG CHỨNG\nĐúng năng lực.\nRõ cơ hội.\n\nViệc làm phù hợp bắt đầu từ việc hiểu nhau. Kết nối hồ sơ với yêu cầu thực tế — có bằng chứng, không phỏng đoán.\n\nKhám phá việc làm →\nTôi muốn tuyển dụng\nMỘT QUY TRÌNH MINH BẠCH\nHồ sơ của bạn,\nquyền chủ động của bạn.\n01 / Kiểm tra hồ sơ\n\nĐọc và chỉnh sửa nội dung CV trước khi ứng tuyển.\n\n02 / Hiểu sự phù hợp\n\nĐối chiếu kỹ năng, kinh nghiệm và học vấn với yêu cầu vị trí.\n\n03 / Theo dõi quyết định\n\nTrạng thái ứng tuyển rõ ràng. Nhà tuyển dụng luôn là người quyết định.\n\nPhân tích AI chỉ thực hiện khi bạn đồng ý chia sẻ nội dung chuyên môn với nhà cung cấp.\n\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "buttons": [
+          {
+            "text": "Tạo tài khoản",
+            "w": 126.453125,
+            "h": 44
+          },
+          {
+            "text": "Khám phá việc làm →",
+            "w": 175.921875,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "Phân tích AI chỉ thực hiện khi bạn đồng ý chia sẻ nội dung chuyên môn với nhà cung cấp.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop-jobs",
+      "url": "http://127.0.0.1:5000/jobs",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nĐăng nhập\nTạo tài khoản\nCƠ HỘI NGHỀ NGHIỆP\nViệc làm phù hợp với bạn.\n\nĐọc yêu cầu. Hiểu kỳ vọng. Chủ động bước tiếp theo.\n\nTừ khóa\nĐịa điểm\nTìm việc →\n\n5 vị trí đang mở\n\n[MÔ PHỎNG] RecruitAI Lab\n[MÔ PHỎNG] Python Backend Engineer\nTừ xa\n\nPython, Flask, SQL, pytest\n\nXem vị trí →\n[MÔ PHỎNG] RecruitAI Lab\n[MÔ PHỎNG] Python Backend Engineer\nTừ xa\n\nPython, Flask, SQL, pytest\n\nXem vị trí →\n[MÔ PHỎNG] RecruitAI Lab\n[MÔ PHỎNG] Python Backend Engineer\nTừ xa\n\nPython, Flask, SQL, pytest\n\nXem vị trí →\n[MÔ PHỎNG] RecruitAI Lab\n[MÔ PHỎNG] Python Backend Engineer\nTừ xa\n\nPython, Flask, SQL, pytest\n\nXem vị trí →\n[MÔ PHỎNG] RecruitAI Lab\n[MÔ PHỎNG] Python Backend Engineer\nTừ xa\n\nPython, Flask, SQL, pytest\n\nXem vị trí →\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Tạo tài khoản",
+            "w": 126.453125,
+            "h": 44
+          },
+          {
+            "text": "Tìm việc →",
+            "w": 108.34375,
+            "h": 44
+          },
+          {
+            "text": "Xem vị trí →",
+            "w": 116.796875,
+            "h": 44
+          },
+          {
+            "text": "Xem vị trí →",
+            "w": 116.796875,
+            "h": 44
+          },
+          {
+            "text": "Xem vị trí →",
+            "w": 116.796875,
+            "h": 44
+          },
+          {
+            "text": "Xem vị trí →",
+            "w": 116.796875,
+            "h": 44
+          },
+          {
+            "text": "Xem vị trí →",
+            "w": 116.796875,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "5 vị trí đang mở",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Từ xa",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Từ xa",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Từ xa",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Từ xa",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Từ xa",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile-jobs",
+      "url": "http://127.0.0.1:5000/jobs",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nĐăng nhập\nTạo tài khoản\nCƠ HỘI NGHỀ NGHIỆP\nViệc làm phù hợp với bạn.\n\nĐọc yêu cầu. Hiểu kỳ vọng. Chủ động bước tiếp theo.\n\nTừ khóa\nĐịa điểm\nTìm việc →\n\n5 vị trí đang mở\n\n[MÔ PHỎNG] RecruitAI Lab\n[MÔ PHỎNG] Python Backend Engineer\nTừ xa\n\nPython, Flask, SQL, pytest\n\nXem vị trí →\n[MÔ PHỎNG] RecruitAI Lab\n[MÔ PHỎNG] Python Backend Engineer\nTừ xa\n\nPython, Flask, SQL, pytest\n\nXem vị trí →\n[MÔ PHỎNG] RecruitAI Lab\n[MÔ PHỎNG] Python Backend Engineer\nTừ xa\n\nPython, Flask, SQL, pytest\n\nXem vị trí →\n[MÔ PHỎNG] RecruitAI Lab\n[MÔ PHỎNG] Python Backend Engineer\nTừ xa\n\nPython, Flask, SQL, pytest\n\nXem vị trí →\n[MÔ PHỎNG] RecruitAI Lab\n[MÔ PHỎNG] Python Backend Engineer\nTừ xa\n\nPython, Flask, SQL, pytest\n\nXem vị trí →\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "buttons": [
+          {
+            "text": "Tạo tài khoản",
+            "w": 126.453125,
+            "h": 44
+          },
+          {
+            "text": "Tìm việc →",
+            "w": 108.34375,
+            "h": 44
+          },
+          {
+            "text": "Xem vị trí →",
+            "w": 309,
+            "h": 44
+          },
+          {
+            "text": "Xem vị trí →",
+            "w": 309,
+            "h": 44
+          },
+          {
+            "text": "Xem vị trí →",
+            "w": 309,
+            "h": 44
+          },
+          {
+            "text": "Xem vị trí →",
+            "w": 309,
+            "h": 44
+          },
+          {
+            "text": "Xem vị trí →",
+            "w": 309,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "5 vị trí đang mở",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Từ xa",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Từ xa",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Từ xa",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Từ xa",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Từ xa",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile-jobs-empty",
+      "url": "http://127.0.0.1:5000/jobs?q=NO_RESULTS_UI_AUDIT",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nĐăng nhập\nTạo tài khoản\nCƠ HỘI NGHỀ NGHIỆP\nViệc làm phù hợp với bạn.\n\nĐọc yêu cầu. Hiểu kỳ vọng. Chủ động bước tiếp theo.\n\nTừ khóa\nĐịa điểm\nTìm việc →\n\n0 vị trí đang mở\n\nChưa có vị trí phù hợp.\n\nThử từ khóa khác hoặc quay lại khi nhà tuyển dụng đăng tin mới.\n\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "buttons": [
+          {
+            "text": "Tạo tài khoản",
+            "w": 126.453125,
+            "h": 44
+          },
+          {
+            "text": "Tìm việc →",
+            "w": 108.34375,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "0 vị trí đang mở",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop-recruiter-empty",
+      "url": "http://127.0.0.1:5000/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\nKHÔNG GIAN LÀM VIỆC\n[MÔ PHỎNG] UI Audit\n\nNhà tuyển dụng\n\nTổng quan\nKhám phá việc làm\nĐăng vị trí mới\nHàng đợi ứng viên\nAI hỗ trợ đọc bằng chứng.\nCon người quyết định tuyển dụng.\nTỔNG QUAN\nKhông gian làm việc\n\nChào [MÔ PHỎNG] UI Audit. Tiếp tục hành trình tuyển dụng của bạn.\n\nBước tiếp theo\n\nĐăng yêu cầu rõ ràng, xem bằng chứng và đưa ra quyết định của bạn.\n\nĐăng vị trí → Xem ứng viên\nVị trí của bạn\n\nChưa có tin tuyển dụng. Tạo vị trí đầu tiên để bắt đầu.\n\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Đăng vị trí →",
+            "w": 122.25,
+            "h": 44
+          }
+        ],
+        "smallText": []
+      }
+    },
+    {
+      "name": "desktop-queue-empty",
+      "url": "http://127.0.0.1:5000/recruitment/applications",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\nKHÔNG GIAN LÀM VIỆC\n[MÔ PHỎNG] UI Audit\n\nNhà tuyển dụng\n\nTổng quan\nKhám phá việc làm\nĐăng vị trí mới\nHàng đợi ứng viên\nAI hỗ trợ đọc bằng chứng.\nCon người quyết định tuyển dụng.\nTHEO DÕI TUYỂN DỤNG\nHàng đợi ứng viên\nTrạng thái\nTất cả trạng thái\nĐã nộp\nĐang xem xét\nVào danh sách ngắn\nMời phỏng vấn\nĐược chọn\nChưa phù hợp\nLọc\nVỊ TRÍ / ỨNG VIÊN\tNGÀY NỘP\tTRẠNG THÁI\t\nChưa có đơn ứng tuyển ở trạng thái này.\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Lọc",
+            "w": 61.796875,
+            "h": 44
+          }
+        ],
+        "smallText": []
+      }
+    },
+    {
+      "name": "mobile-job-form",
+      "url": "http://127.0.0.1:5000/jobs/new",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\n[MÔ PHỎNG] UI Audit\nTổng quan\nKhám phá việc làm\nĐăng vị trí mới\nHàng đợi ứng viên\nNHÀ TUYỂN DỤNG / VỊ TRÍ\nTìm đồng đội tiếp theo.\n\nYêu cầu càng rõ, đánh giá càng có cơ sở.\n\nTên vị trí\nCông ty\nĐịa điểm\nMô tả công việc và yêu cầu\nKỹ năng mong đợi\nTrọng số đánh giá\n\nTổng 100%. Đặt 0 cho tiêu chí không áp dụng. Không sử dụng tuổi, giới tính, ảnh hoặc đặc điểm cá nhân.\n\nKỹ năng (%)\nKinh nghiệm & chuyên môn (%)\nHọc vấn / chứng chỉ (%)\nLưu vị trí →\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Lưu vị trí →",
+            "w": 112.03125,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "Tổng 100%. Đặt 0 cho tiêu chí không áp dụng. Không sử dụng tuổi, giới tính, ảnh hoặc đặc điểm cá nhân.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop-job-owner",
+      "url": "http://127.0.0.1:5000/jobs/6",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\nKHÔNG GIAN LÀM VIỆC\n[MÔ PHỎNG] UI Audit\n\nNhà tuyển dụng\n\nTổng quan\nKhám phá việc làm\nĐăng vị trí mới\nHàng đợi ứng viên\nAI hỗ trợ đọc bằng chứng.\nCon người quyết định tuyển dụng.\nĐã lưu vị trí tuyển dụng.\n← Tất cả việc làm\n\n[MÔ PHỎNG] UI Audit Lab / Đà Nẵng\n\n[MÔ PHỎNG] UI Audit Python Intern\n\nĐang tuyển JD phiên bản 1\n\nCông việc & yêu cầu\nDỮ LIỆU TỔNG HỢP. Thực tập Python Flask SQL. Có dự án REST API và kiểm thử. Chưa yêu cầu số năm kinh nghiệm.\nKỹ năng\n\nPython, Flask, SQL\n\nĐánh giá minh bạch\n\nKỹ năng 50%\n\nKinh nghiệm 30%\n\nHọc vấn / chứng chỉ 20%\n\nThiếu dữ liệu không đồng nghĩa không đạt. Điểm AI không phải xác suất trúng tuyển.\n\nChỉnh sửa\nXem ứng viên\nĐóng tin\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Chỉnh sửa",
+            "w": 102.75,
+            "h": 44
+          },
+          {
+            "text": "Đóng tin",
+            "w": 95.75,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "JD phiên bản 1",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Thiếu dữ liệu không đồng nghĩa không đạt. Điểm AI không phải xác suất trúng tuyển.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile-recruiter-dashboard",
+      "url": "http://127.0.0.1:5000/dashboard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\n[MÔ PHỎNG] UI Audit\nTổng quan\nKhám phá việc làm\nĐăng vị trí mới\nHàng đợi ứng viên\nTỔNG QUAN\nKhông gian làm việc\n\nChào [MÔ PHỎNG] UI Audit. Tiếp tục hành trình tuyển dụng của bạn.\n\nBước tiếp theo\n\nĐăng yêu cầu rõ ràng, xem bằng chứng và đưa ra quyết định của bạn.\n\nĐăng vị trí → Xem ứng viên\nVị trí của bạn\n[MÔ PHỎNG] UI Audit Python Intern\nopen\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Đăng vị trí →",
+            "w": 122.25,
+            "h": 44
+          }
+        ],
+        "smallText": []
+      }
+    },
+    {
+      "name": "desktop-candidate-dashboard",
+      "url": "http://127.0.0.1:5000/dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\nKHÔNG GIAN LÀM VIỆC\n[MÔ PHỎNG] UI Audit\n\nỨng viên\n\nTổng quan\nKhám phá việc làm\nHồ sơ & CV\nĐơn ứng tuyển\nAI hỗ trợ đọc bằng chứng.\nCon người quyết định tuyển dụng.\nTỔNG QUAN\nKhông gian làm việc\n\nChào [MÔ PHỎNG] UI Audit. Tiếp tục hành trình tuyển dụng của bạn.\n\nBước tiếp theo\n\nTải lên CV, kiểm tra nội dung trích xuất rồi chọn vị trí bạn muốn ứng tuyển.\n\nQuản lý CV →\nVị trí của bạn\n\nChưa có tin tuyển dụng. Tạo vị trí đầu tiên để bắt đầu.\n\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Quản lý CV →",
+            "w": 126.3125,
+            "h": 44
+          }
+        ],
+        "smallText": []
+      }
+    },
+    {
+      "name": "desktop-cv-empty",
+      "url": "http://127.0.0.1:5000/candidates/resumes",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\nKHÔNG GIAN LÀM VIỆC\n[MÔ PHỎNG] UI Audit\n\nỨng viên\n\nTổng quan\nKhám phá việc làm\nHồ sơ & CV\nĐơn ứng tuyển\nAI hỗ trợ đọc bằng chứng.\nCon người quyết định tuyển dụng.\nHỒ SƠ ỨNG VIÊN\nNăng lực, bằng lời của bạn.\n\nCV được lưu riêng tư. Chỉ nhà tuyển dụng nhận đơn mới xem bản chụp hồ sơ bạn đã chia sẻ.\n\nThêm CV\nTài liệu PDF hoặc DOCX\n\nTối đa 10 MB / 40.000 ký tự. PDF phải có văn bản và không khóa. Không hỗ trợ OCR.\n\nTải lên & kiểm tra →\nCV của bạn\n\nChưa có CV. Tải tài liệu đầu tiên để bắt đầu.\n\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Tải lên & kiểm tra →",
+            "w": 167.6875,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "Tối đa 10 MB / 40.000 ký tự. PDF phải có văn bản và không khóa. Không hỗ trợ OCR.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop-review-initial",
+      "url": "http://127.0.0.1:5000/candidates/resumes/6/review",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\nKHÔNG GIAN LÀM VIỆC\n[MÔ PHỎNG] UI Audit\n\nỨng viên\n\nTổng quan\nKhám phá việc làm\nHồ sơ & CV\nĐơn ứng tuyển\nAI hỗ trợ đọc bằng chứng.\nCon người quyết định tuyển dụng.\nĐã đọc văn bản. Hãy kiểm tra và xác nhận thông tin chuyên môn.\nCV / KIỂM TRA NỘI DUNG\nXác nhận trước khi chia sẻ.\n\nUI_AUDIT_SYNTHETIC.docx · Phiên bản 1\n\nVăn bản đọc từ tài liệu\nXem nội dung gốc\nDỮ LIỆU TỔNG HỢP, KHÔNG PHẢI CV THẬT. Python Flask SQL. Project: REST API using Flask.\nTrích xuất bằng AI (tùy chọn)\n\nGửi nội dung chuyên môn đến nhà cung cấp openai.clawcode.one, model combo. Hệ thống loại email, số điện thoại và tên tài khoản nhận diện được; không bảo đảm ẩn danh hoàn toàn. Bạn có thể nhập thủ công mà không dùng AI.\n\nTôi đồng ý gửi nội dung để trích xuất AI.\nTrích xuất từ CV →\nHồ sơ chuyên môn\n\nChỉ ghi thông tin có trong CV. Để trống mục chưa có dữ liệu; không thêm thông tin nhận diện hoặc đặc điểm cá nhân.\n\nKỹ năng\nKinh nghiệm\nHọc vấn\nDự án\nChứng chỉ\nTôi đồng ý chia sẻ nội dung chuyên môn với nhà cung cấp AI để đối chiếu JD khi ứng tuyển.\n\nSự đồng ý được lưu trong từng đơn. Bỏ chọn không thay đổi sự đồng ý của đơn đã nộp.\n\nXác nhận & lưu hồ sơ →\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Trích xuất từ CV →",
+            "w": 156.65625,
+            "h": 44
+          },
+          {
+            "text": "Xác nhận & lưu hồ sơ →",
+            "w": 191.21875,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "Chỉ ghi thông tin có trong CV. Để trống mục chưa có dữ liệu; không thêm thông tin nhận diện hoặc đặc điểm cá nhân.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Sự đồng ý được lưu trong từng đơn. Bỏ chọn không thay đổi sự đồng ý của đơn đã nộp.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile-review-initial",
+      "url": "http://127.0.0.1:5000/candidates/resumes/6/review",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\n[MÔ PHỎNG] UI Audit\nTổng quan\nKhám phá việc làm\nHồ sơ & CV\nĐơn ứng tuyển\nĐã đọc văn bản. Hãy kiểm tra và xác nhận thông tin chuyên môn.\nCV / KIỂM TRA NỘI DUNG\nXác nhận trước khi chia sẻ.\n\nUI_AUDIT_SYNTHETIC.docx · Phiên bản 1\n\nVăn bản đọc từ tài liệu\nXem nội dung gốc\nDỮ LIỆU TỔNG HỢP, KHÔNG PHẢI CV THẬT. Python Flask SQL. Project: REST API using Flask.\nTrích xuất bằng AI (tùy chọn)\n\nGửi nội dung chuyên môn đến nhà cung cấp openai.clawcode.one, model combo. Hệ thống loại email, số điện thoại và tên tài khoản nhận diện được; không bảo đảm ẩn danh hoàn toàn. Bạn có thể nhập thủ công mà không dùng AI.\n\nTôi đồng ý gửi nội dung để trích xuất AI.\nTrích xuất từ CV →\nHồ sơ chuyên môn\n\nChỉ ghi thông tin có trong CV. Để trống mục chưa có dữ liệu; không thêm thông tin nhận diện hoặc đặc điểm cá nhân.\n\nKỹ năng\nKinh nghiệm\nHọc vấn\nDự án\nChứng chỉ\nTôi đồng ý chia sẻ nội dung chuyên môn với nhà cung cấp AI để đối chiếu JD khi ứng tuyển.\n\nSự đồng ý được lưu trong từng đơn. Bỏ chọn không thay đổi sự đồng ý của đơn đã nộp.\n\nXác nhận & lưu hồ sơ →\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Trích xuất từ CV →",
+            "w": 156.65625,
+            "h": 44
+          },
+          {
+            "text": "Xác nhận & lưu hồ sơ →",
+            "w": 191.21875,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "Chỉ ghi thông tin có trong CV. Để trống mục chưa có dữ liệu; không thêm thông tin nhận diện hoặc đặc điểm cá nhân.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Sự đồng ý được lưu trong từng đơn. Bỏ chọn không thay đổi sự đồng ý của đơn đã nộp.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop-cv-confirmed",
+      "url": "http://127.0.0.1:5000/candidates/resumes",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\nKHÔNG GIAN LÀM VIỆC\n[MÔ PHỎNG] UI Audit\n\nỨng viên\n\nTổng quan\nKhám phá việc làm\nHồ sơ & CV\nĐơn ứng tuyển\nAI hỗ trợ đọc bằng chứng.\nCon người quyết định tuyển dụng.\nĐã xác nhận hồ sơ. Thay đổi không sửa các đơn đã nộp.\nHỒ SƠ ỨNG VIÊN\nNăng lực, bằng lời của bạn.\n\nCV được lưu riêng tư. Chỉ nhà tuyển dụng nhận đơn mới xem bản chụp hồ sơ bạn đã chia sẻ.\n\nThêm CV\nTài liệu PDF hoặc DOCX\n\nTối đa 10 MB / 40.000 ký tự. PDF phải có văn bản và không khóa. Không hỗ trợ OCR.\n\nTải lên & kiểm tra →\nCV của bạn\nUI_AUDIT_SYNTHETIC.docx\n\nPhiên bản 2 · Đã xác nhận\n\nKiểm tra / sửa\nTải xuống\nXóa\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Tải lên & kiểm tra →",
+            "w": 167.6875,
+            "h": 44
+          },
+          {
+            "text": "Xóa",
+            "w": 64.171875,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "Tối đa 10 MB / 40.000 ký tự. PDF phải có văn bản và không khóa. Không hỗ trợ OCR.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Phiên bản 2 · Đã xác nhận",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile-job-apply",
+      "url": "http://127.0.0.1:5000/jobs/6",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\n[MÔ PHỎNG] UI Audit\nTổng quan\nKhám phá việc làm\nHồ sơ & CV\nĐơn ứng tuyển\n← Tất cả việc làm\n\n[MÔ PHỎNG] UI Audit Lab / Đà Nẵng\n\n[MÔ PHỎNG] UI Audit Python Intern\n\nĐang tuyển JD phiên bản 1\n\nCông việc & yêu cầu\nDỮ LIỆU TỔNG HỢP. Thực tập Python Flask SQL. Có dự án REST API và kiểm thử. Chưa yêu cầu số năm kinh nghiệm.\nKỹ năng\n\nPython, Flask, SQL\n\nĐánh giá minh bạch\n\nKỹ năng 50%\n\nKinh nghiệm 30%\n\nHọc vấn / chứng chỉ 20%\n\nThiếu dữ liệu không đồng nghĩa không đạt. Điểm AI không phải xác suất trúng tuyển.\n\nỨng tuyển vị trí này\nChọn CV đã xác nhận\nUI_AUDIT_SYNTHETIC.docx · v2\n\nMột bản chụp hồ sơ sẽ được chia sẻ với nhà tuyển dụng này.\n\nGửi ứng tuyển →\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Gửi ứng tuyển →",
+            "w": 147.078125,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "JD phiên bản 1",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Thiếu dữ liệu không đồng nghĩa không đạt. Điểm AI không phải xác suất trúng tuyển.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Một bản chụp hồ sơ sẽ được chia sẻ với nhà tuyển dụng này.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop-candidate-application",
+      "url": "http://127.0.0.1:5000/recruitment/applications/6",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\nKHÔNG GIAN LÀM VIỆC\n[MÔ PHỎNG] UI Audit\n\nỨng viên\n\nTổng quan\nKhám phá việc làm\nHồ sơ & CV\nĐơn ứng tuyển\nAI hỗ trợ đọc bằng chứng.\nCon người quyết định tuyển dụng.\nĐã gửi hồ sơ đến nhà tuyển dụng.\n← Đơn ứng tuyển\n\nHỒ SƠ #6 / [MÔ PHỎNG] UI Audit Lab\n\n[MÔ PHỎNG] UI Audit Python Intern\n\n[MÔ PHỎNG] UI Audit · Đã nộp\n\nHồ sơ đã nộp\n\nBản chụp CV v2 · UI_AUDIT_SYNTHETIC.docx\n\nKỹ năng\n\nPython, Flask, SQL\n\nKinh nghiệm\n\nChưa có dữ liệu\n\nHọc vấn\n\nChưa có dữ liệu\n\nDự án\n\nREST API using Flask.\n\nChứng chỉ\n\nChưa có dữ liệu\n\nVăn bản CV gốc tại thời điểm nộp\nĐỐI CHIẾU CÓ BẰNG CHỨNG\nPhân tích mức phù hợp\n\nBaseline TF-IDF / cosine: 22.61% so với JD hiện tại.\n\nĐộ tương đồng từ vựng chạy cục bộ trên cùng nội dung chuyên môn và JD; không phải đánh giá năng lực hay kết quả thực nghiệm.\n\nĐiểm là chỉ số hỗ trợ đối chiếu, không phải xác suất được tuyển. Phần chưa rõ được thể hiện bằng khoảng điểm, không tự động coi là không đạt.\n\nChưa có phân tích AI. Không có điểm được tạo trước khi dịch vụ trả kết quả hợp lệ.\n\nGhi chú từ nhà tuyển dụng\n\nChưa có ghi chú.\n\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "Bản chụp CV v2 · UI_AUDIT_SYNTHETIC.docx",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Độ tương đồng từ vựng chạy cục bộ trên cùng nội dung chuyên môn và JD; không phải đánh giá năng lực hay kết quả thực nghiệm.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Điểm là chỉ số hỗ trợ đối chiếu, không phải xác suất được tuyển. Phần chưa rõ được thể hiện bằng khoảng điểm, không tự động coi là không đạt.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile-candidate-application",
+      "url": "http://127.0.0.1:5000/recruitment/applications/6",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\n[MÔ PHỎNG] UI Audit\nTổng quan\nKhám phá việc làm\nHồ sơ & CV\nĐơn ứng tuyển\nĐã gửi hồ sơ đến nhà tuyển dụng.\n← Đơn ứng tuyển\n\nHỒ SƠ #6 / [MÔ PHỎNG] UI Audit Lab\n\n[MÔ PHỎNG] UI Audit Python Intern\n\n[MÔ PHỎNG] UI Audit · Đã nộp\n\nHồ sơ đã nộp\n\nBản chụp CV v2 · UI_AUDIT_SYNTHETIC.docx\n\nKỹ năng\n\nPython, Flask, SQL\n\nKinh nghiệm\n\nChưa có dữ liệu\n\nHọc vấn\n\nChưa có dữ liệu\n\nDự án\n\nREST API using Flask.\n\nChứng chỉ\n\nChưa có dữ liệu\n\nVăn bản CV gốc tại thời điểm nộp\nĐỐI CHIẾU CÓ BẰNG CHỨNG\nPhân tích mức phù hợp\n\nBaseline TF-IDF / cosine: 22.61% so với JD hiện tại.\n\nĐộ tương đồng từ vựng chạy cục bộ trên cùng nội dung chuyên môn và JD; không phải đánh giá năng lực hay kết quả thực nghiệm.\n\nĐiểm là chỉ số hỗ trợ đối chiếu, không phải xác suất được tuyển. Phần chưa rõ được thể hiện bằng khoảng điểm, không tự động coi là không đạt.\n\nChưa có phân tích AI. Không có điểm được tạo trước khi dịch vụ trả kết quả hợp lệ.\n\nGhi chú từ nhà tuyển dụng\n\nChưa có ghi chú.\n\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "Bản chụp CV v2 · UI_AUDIT_SYNTHETIC.docx",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Độ tương đồng từ vựng chạy cục bộ trên cùng nội dung chuyên môn và JD; không phải đánh giá năng lực hay kết quả thực nghiệm.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Điểm là chỉ số hỗ trợ đối chiếu, không phải xác suất được tuyển. Phần chưa rõ được thể hiện bằng khoảng điểm, không tự động coi là không đạt.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop-recruiter-baseline",
+      "url": "http://127.0.0.1:5000/recruitment/applications/6",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\nKHÔNG GIAN LÀM VIỆC\n[MÔ PHỎNG] UI Audit\n\nNhà tuyển dụng\n\nTổng quan\nKhám phá việc làm\nĐăng vị trí mới\nHàng đợi ứng viên\nAI hỗ trợ đọc bằng chứng.\nCon người quyết định tuyển dụng.\n← Đơn ứng tuyển\n\nHỒ SƠ #6 / [MÔ PHỎNG] UI Audit Lab\n\n[MÔ PHỎNG] UI Audit Python Intern\n\n[MÔ PHỎNG] UI Audit · Đã nộp\n\nHồ sơ đã nộp\n\nBản chụp CV v2 · UI_AUDIT_SYNTHETIC.docx\n\nKỹ năng\n\nPython, Flask, SQL\n\nKinh nghiệm\n\nChưa có dữ liệu\n\nHọc vấn\n\nChưa có dữ liệu\n\nDự án\n\nREST API using Flask.\n\nChứng chỉ\n\nChưa có dữ liệu\n\nVăn bản CV gốc tại thời điểm nộp\nĐỐI CHIẾU CÓ BẰNG CHỨNG\nPhân tích mức phù hợp\n\nBaseline TF-IDF / cosine: 22.61% so với JD hiện tại.\n\nĐộ tương đồng từ vựng chạy cục bộ trên cùng nội dung chuyên môn và JD; không phải đánh giá năng lực hay kết quả thực nghiệm.\n\nĐiểm là chỉ số hỗ trợ đối chiếu, không phải xác suất được tuyển. Phần chưa rõ được thể hiện bằng khoảng điểm, không tự động coi là không đạt.\n\nỨng viên chưa đồng ý gửi nội dung đến AI. Bạn vẫn có thể đánh giá hồ sơ và cập nhật trạng thái thủ công.\n\nChưa có phân tích AI. Không có điểm được tạo trước khi dịch vụ trả kết quả hợp lệ.\n\nQuyết định của bạn\nTrạng thái\nĐã nộp\nĐang xem xét\nVào danh sách ngắn\nMời phỏng vấn\nĐược chọn\nChưa phù hợp\nGhi chú gửi ứng viên\nCập nhật trạng thái\n\nKhông có quyết định tự động dựa trên điểm AI.\n\nGhi chú từ nhà tuyển dụng\n\nChưa có ghi chú.\n\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Cập nhật trạng thái",
+            "w": 163,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "Bản chụp CV v2 · UI_AUDIT_SYNTHETIC.docx",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Độ tương đồng từ vựng chạy cục bộ trên cùng nội dung chuyên môn và JD; không phải đánh giá năng lực hay kết quả thực nghiệm.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Điểm là chỉ số hỗ trợ đối chiếu, không phải xác suất được tuyển. Phần chưa rõ được thể hiện bằng khoảng điểm, không tự động coi là không đạt.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Không có quyết định tự động dựa trên điểm AI.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile-recruiter-baseline",
+      "url": "http://127.0.0.1:5000/recruitment/applications/6",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\n[MÔ PHỎNG] UI Audit\nTổng quan\nKhám phá việc làm\nĐăng vị trí mới\nHàng đợi ứng viên\n← Đơn ứng tuyển\n\nHỒ SƠ #6 / [MÔ PHỎNG] UI Audit Lab\n\n[MÔ PHỎNG] UI Audit Python Intern\n\n[MÔ PHỎNG] UI Audit · Đã nộp\n\nHồ sơ đã nộp\n\nBản chụp CV v2 · UI_AUDIT_SYNTHETIC.docx\n\nKỹ năng\n\nPython, Flask, SQL\n\nKinh nghiệm\n\nChưa có dữ liệu\n\nHọc vấn\n\nChưa có dữ liệu\n\nDự án\n\nREST API using Flask.\n\nChứng chỉ\n\nChưa có dữ liệu\n\nVăn bản CV gốc tại thời điểm nộp\nĐỐI CHIẾU CÓ BẰNG CHỨNG\nPhân tích mức phù hợp\n\nBaseline TF-IDF / cosine: 22.61% so với JD hiện tại.\n\nĐộ tương đồng từ vựng chạy cục bộ trên cùng nội dung chuyên môn và JD; không phải đánh giá năng lực hay kết quả thực nghiệm.\n\nĐiểm là chỉ số hỗ trợ đối chiếu, không phải xác suất được tuyển. Phần chưa rõ được thể hiện bằng khoảng điểm, không tự động coi là không đạt.\n\nỨng viên chưa đồng ý gửi nội dung đến AI. Bạn vẫn có thể đánh giá hồ sơ và cập nhật trạng thái thủ công.\n\nChưa có phân tích AI. Không có điểm được tạo trước khi dịch vụ trả kết quả hợp lệ.\n\nQuyết định của bạn\nTrạng thái\nĐã nộp\nĐang xem xét\nVào danh sách ngắn\nMời phỏng vấn\nĐược chọn\nChưa phù hợp\nGhi chú gửi ứng viên\nCập nhật trạng thái\n\nKhông có quyết định tự động dựa trên điểm AI.\n\nGhi chú từ nhà tuyển dụng\n\nChưa có ghi chú.\n\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Cập nhật trạng thái",
+            "w": 163,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "Bản chụp CV v2 · UI_AUDIT_SYNTHETIC.docx",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Độ tương đồng từ vựng chạy cục bộ trên cùng nội dung chuyên môn và JD; không phải đánh giá năng lực hay kết quả thực nghiệm.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Điểm là chỉ số hỗ trợ đối chiếu, không phải xác suất được tuyển. Phần chưa rõ được thể hiện bằng khoảng điểm, không tự động coi là không đạt.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Không có quyết định tự động dựa trên điểm AI.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "desktop-queue",
+      "url": "http://127.0.0.1:5000/recruitment/applications",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\nKHÔNG GIAN LÀM VIỆC\n[MÔ PHỎNG] UI Audit\n\nNhà tuyển dụng\n\nTổng quan\nKhám phá việc làm\nĐăng vị trí mới\nHàng đợi ứng viên\nAI hỗ trợ đọc bằng chứng.\nCon người quyết định tuyển dụng.\nTHEO DÕI TUYỂN DỤNG\nHàng đợi ứng viên\nTrạng thái\nTất cả trạng thái\nĐã nộp\nĐang xem xét\nVào danh sách ngắn\nMời phỏng vấn\nĐược chọn\nChưa phù hợp\nLọc\nVỊ TRÍ / ỨNG VIÊN\tNGÀY NỘP\tTRẠNG THÁI\t\n[MÔ PHỎNG] UI Audit Python Intern\n[MÔ PHỎNG] UI Audit\t28/09/2026\tĐã nộp\tXem hồ sơ →\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Lọc",
+            "w": 61.796875,
+            "h": 44
+          }
+        ],
+        "smallText": []
+      }
+    },
+    {
+      "name": "mobile-queue",
+      "url": "http://127.0.0.1:5000/recruitment/applications",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\n[MÔ PHỎNG] UI Audit\nTổng quan\nKhám phá việc làm\nĐăng vị trí mới\nHàng đợi ứng viên\nTHEO DÕI TUYỂN DỤNG\nHàng đợi ứng viên\nTrạng thái\nTất cả trạng thái\nĐã nộp\nĐang xem xét\nVào danh sách ngắn\nMời phỏng vấn\nĐược chọn\nChưa phù hợp\nLọc\nVỊ TRÍ / ỨNG VIÊN\tNGÀY NỘP\tTRẠNG THÁI\t\n[MÔ PHỎNG] UI Audit Python Intern\n[MÔ PHỎNG] UI Audit\t28/09/2026\tĐã nộp\tXem hồ sơ →\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 390,
+        "scroll": 390,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          },
+          {
+            "text": "Lọc",
+            "w": 61.796875,
+            "h": 44
+          }
+        ],
+        "smallText": []
+      }
+    },
+    {
+      "name": "desktop-candidate-note-readback",
+      "url": "http://127.0.0.1:5000/recruitment/applications/6",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "text": "recruitAI\nHỒ SƠ THẬT. QUYẾT ĐỊNH RÕ.\nViệc làm\nKhông gian làm việc\nĐăng xuất\nKHÔNG GIAN LÀM VIỆC\n[MÔ PHỎNG] UI Audit\n\nỨng viên\n\nTổng quan\nKhám phá việc làm\nHồ sơ & CV\nĐơn ứng tuyển\nAI hỗ trợ đọc bằng chứng.\nCon người quyết định tuyển dụng.\n← Đơn ứng tuyển\n\nHỒ SƠ #6 / [MÔ PHỎNG] UI Audit Lab\n\n[MÔ PHỎNG] UI Audit Python Intern\n\n[MÔ PHỎNG] UI Audit · Đang xem xét\n\nHồ sơ đã nộp\n\nBản chụp CV v2 · UI_AUDIT_SYNTHETIC.docx\n\nKỹ năng\n\nPython, Flask, SQL\n\nKinh nghiệm\n\nChưa có dữ liệu\n\nHọc vấn\n\nChưa có dữ liệu\n\nDự án\n\nREST API using Flask.\n\nChứng chỉ\n\nChưa có dữ liệu\n\nVăn bản CV gốc tại thời điểm nộp\nĐỐI CHIẾU CÓ BẰNG CHỨNG\nPhân tích mức phù hợp\n\nBaseline TF-IDF / cosine: 22.61% so với JD hiện tại.\n\nĐộ tương đồng từ vựng chạy cục bộ trên cùng nội dung chuyên môn và JD; không phải đánh giá năng lực hay kết quả thực nghiệm.\n\nĐiểm là chỉ số hỗ trợ đối chiếu, không phải xác suất được tuyển. Phần chưa rõ được thể hiện bằng khoảng điểm, không tự động coi là không đạt.\n\nChưa có phân tích AI. Không có điểm được tạo trước khi dịch vụ trả kết quả hợp lệ.\n\nGhi chú từ nhà tuyển dụng\n\n[MÔ PHỎNG] Kiểm tra hiển thị ghi chú.\n\nRecruitAI / Đồ án tuyển dụng minh bạch\nKhông tự động loại ứng viên bằng điểm AI.",
+      "layout": {
+        "width": 1440,
+        "scroll": 1440,
+        "buttons": [
+          {
+            "text": "Đăng xuất",
+            "w": 105.359375,
+            "h": 44
+          }
+        ],
+        "smallText": [
+          {
+            "text": "Bản chụp CV v2 · UI_AUDIT_SYNTHETIC.docx",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Độ tương đồng từ vựng chạy cục bộ trên cùng nội dung chuyên môn và JD; không phải đánh giá năng lực hay kết quả thực nghiệm.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          },
+          {
+            "text": "Điểm là chỉ số hỗ trợ đối chiếu, không phải xác suất được tuyển. Phần chưa rõ được thể hiện bằng khoảng điểm, không tự động coi là không đạt.",
+            "font": "14px",
+            "color": "rgb(88, 109, 121)"
+          }
+        ]
+      }
+    }
+  ],
+  "console_errors": [],
+  "live_ai": false,
+  "synthetic_job": "http://127.0.0.1:5000/jobs/6",
+  "synthetic_application": "http://127.0.0.1:5000/recruitment/applications/6"
+}

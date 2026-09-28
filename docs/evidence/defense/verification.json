@@ -1,0 +1,99 @@
+{
+  "live_ai": true,
+  "synthetic": true,
+  "screenshots": [
+    "desktop-editor.png",
+    "mobile-editor.png",
+    "desktop-result.png",
+    "mobile-result.png",
+    "mobile-queue.png",
+    "desktop-queue.png",
+    "desktop-stale.png"
+  ],
+  "console_errors": [],
+  "time_utc": "20260928111952",
+  "job_url": "http://127.0.0.1:5001/jobs/8",
+  "browser_submission_readback": [
+    {
+      "id": "r1",
+      "text": "Python",
+      "kind": "mandatory",
+      "weight": 70,
+      "applicable": true
+    },
+    {
+      "id": "r2",
+      "text": "AWS certification",
+      "kind": "preferred",
+      "weight": 30,
+      "applicable": true
+    },
+    {
+      "id": "r3",
+      "text": "SQL",
+      "kind": "preferred",
+      "weight": 20,
+      "applicable": false
+    }
+  ],
+  "application_url": "http://127.0.0.1:5001/recruitment/applications/8",
+  "analysis": {
+    "id": 4,
+    "status": "complete",
+    "prompt_version": "requirements-v2",
+    "model": "combo",
+    "error": null,
+    "result": {
+      "assessment": {
+        "requirements": [
+          {
+            "id": "r1",
+            "state": "met",
+            "evidence": [
+              "skills: Python SQL",
+              "Built REST APIs using Python."
+            ],
+            "jd_evidence": "Python",
+            "reason": "CV nêu Python trong kỹ năng và mô tả xây dựng REST API bằng Python."
+          },
+          {
+            "id": "r2",
+            "state": "unknown",
+            "evidence": [],
+            "jd_evidence": "AWS certification",
+            "reason": "CV không cung cấp thông tin về chứng chỉ AWS, nên chưa thể xác định."
+          },
+          {
+            "id": "r3",
+            "state": "met",
+            "evidence": [
+              "skills: Python SQL"
+            ],
+            "jd_evidence": "SQL",
+            "reason": "CV liệt kê SQL trong kỹ năng."
+          }
+        ]
+      },
+      "score": {
+        "lower": 70.0,
+        "upper": 100.0,
+        "total": null,
+        "known_weight": 70.0
+      }
+    }
+  },
+  "source_quotes_and_persisted_aggregation_verified": true,
+  "download": {
+    "owner": 200,
+    "byte_identical": true,
+    "candidate_other_anonymous": [
+      403,
+      403,
+      302
+    ],
+    "sha256": "8fa5bfea43b4d1a4c3f6a74a21e8ba86781d57a79f2a8397596820647afe34ac"
+  },
+  "queue_before_edit": "Hàng đợi ứng viên\n\nXếp theo từng JD, điểm AI đủ dữ liệu giảm dần; đồng điểm theo mã đơn tăng dần. Không xếp hạng kết quả lỗi thời hoặc chưa đủ dữ liệu. Không so sánh điểm giữa các JD.\n\nTrạng thái\nTất cả\nĐã nộp\nĐang xem xét\nVào danh sách ngắn\nMời phỏng vấn\nĐược chọn\nChưa phù hợp\nLọc\n[MÔ PHỎNG] Requirements-v2 defense\n\n[MÔ PHỎNG] Defense candidate\n\n28/09/2026 · Đã nộp\n\nĐiểm AI: — · Chưa đủ dữ liệu\n\nKhoảng 70.0–100.0 / 100 · Tỷ trọng đủ dữ liệu 70.0%\n\nXem hồ sơ →",
+  "queue_after_edit": "Hàng đợi ứng viên\n\nXếp theo từng JD, điểm AI đủ dữ liệu giảm dần; đồng điểm theo mã đơn tăng dần. Không xếp hạng kết quả lỗi thời hoặc chưa đủ dữ liệu. Không so sánh điểm giữa các JD.\n\nTrạng thái\nTất cả\nĐã nộp\nĐang xem xét\nVào danh sách ngắn\nMời phỏng vấn\nĐược chọn\nChưa phù hợp\nLọc\n[MÔ PHỎNG] Requirements-v2 defense\n\n[MÔ PHỎNG] Defense candidate\n\n28/09/2026 · Đã nộp\n\nĐiểm AI: — · Lỗi thời / cần đánh giá lại\n\nXem hồ sơ →",
+  "stale_verified": true
+}

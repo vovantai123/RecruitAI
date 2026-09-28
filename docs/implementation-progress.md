@@ -1,5 +1,7 @@
 # Tiến độ triển khai
 
+> Historical record. Current defense pass, requirements-v2 live outcome and regenerated documents: [defense-verification.md](defense-verification.md). Findings below describe their original run, not the current build.
+
 ## Phase 1 — tài khoản và tin tuyển dụng
 - Đã tạo môi trường E:/RecruitAI/.venv, cài dependency thật.
 - TDD: `python -m pytest -q`: thiếu factory → 1 passed; thiếu model User → 2 passed; thiếu Job → 3 passed.

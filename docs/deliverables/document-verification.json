@@ -1,0 +1,161 @@
+{
+  "De_cuong_RecruitAI_dong_bo": {
+    "pages": 8,
+    "page_checks": [
+      {
+        "page": 1,
+        "characters": 600,
+        "first": "TRƯỜNG ĐẠI HỌC KIẾN TRÚC ĐÀ NẴNG\nKHOA CÔNG NGHỆ THÔNG TIN\nĐỀ CƯƠNG ĐỒ ÁN TỐT NGHIỆP\nĐỀ TÀI:\nXây dựng",
+        "last": "..................\nKhóa: ........................................................................\nĐà Nẵng, năm ........\n",
+        "outside_page": []
+      },
+      {
+        "page": 2,
+        "characters": 1094,
+        "first": "RecruitAI • Tài liệu đối chiếu | 1\n1. GIỚI THIỆU TỔNG QUAN\nCV và JD là dữ liệu để hỗ trợ sàng lọc ba",
+        "last": "ng. TF-IDF/cosine \n[4] là chỉ số khác. Quản lý rủi ro theo định hướng [3] không phải chứng nhận công bằng hay ẩn \ndanh.\n",
+        "outside_page": []
+      },
+      {
+        "page": 3,
+        "characters": 1174,
+        "first": "RecruitAI • Tài liệu đối chiếu | 2\n2. MỤC TIÊU ĐỀ TÀI\nMục tiêu gốc: nguyên mẫu tuyển dụng xuyên suốt",
+        "last": "king.\nNghiệm thu phải tách kiểm thử phần mềm khỏi thực nghiệm khoa học. Demo và test pass \nkhông là tỷ lệ chính xác AI.\n",
+        "outside_page": []
+      },
+      {
+        "page": 4,
+        "characters": 1148,
+        "first": "RecruitAI • Tài liệu đối chiếu | 3\n3. ĐỐI TƯỢNG, PHẠM VI NGHIÊN CỨU\nGiữ phạm vi nghiên cứu dự kiến: ",
+        "last": "tệp gốc nếu \nownership đúng, có audit; CV gắn đơn không xóa được. Chưa có vòng đời xóa toàn tài \nkhoản/thu hồi lịch sử.\n",
+        "outside_page": []
+      },
+      {
+        "page": 5,
+        "characters": 2106,
+        "first": "RecruitAI • Tài liệu đối chiếu | 4\n4. NỘI DUNG NGHIÊN CỨU\nKhóa luận giữ sáu chương dự kiến: (1) tổng",
+        "last": "g \npool, ablation, latency từng bước, fairness hay kiểm tra bất biến điểm đủ mạnh. Không thể \nablate embedding chưa có.\n",
+        "outside_page": []
+      },
+      {
+        "page": 6,
+        "characters": 1413,
+        "first": "RecruitAI • Tài liệu đối chiếu | 5\n5. KẾT QUẢ DỰ KIẾN CỦA ĐỒ ÁN\nĐã có nguyên mẫu local, quyền sở hữu",
+        "last": " quả so sánh, lỗi, thời gian và giới hạn. Snapshot/consent/audit là hỗ trợ vận hành, \nkhông là đóng góp thuật toán mới.\n",
+        "outside_page": []
+      },
+      {
+        "page": 7,
+        "characters": 835,
+        "first": "RecruitAI • Tài liệu đối chiếu | 6\n6. KẾ HOẠCH THỰC HIỆN\nGiữ 16 tuần dự kiến từ khi được duyệt, chưa",
+        "last": "ng khai, mở nguồn và evidence thật, giữ các thiếu sót normalization/overlap/dataset/model \nnền chưa biết; không chế số.\n",
+        "outside_page": []
+      },
+      {
+        "page": 8,
+        "characters": 1106,
+        "first": "RecruitAI • Tài liệu đối chiếu | 7\n7. TÀI LIỆU THAM KHẢO\n[1] Reimers, N. và Gurevych, I. (2019). Sen",
+        "last": "n đường cơ sở thực tế.\nXÁC NHẬN CỦA GIÁO VIÊN HƯỚNG DẪN\nSINH VIÊN THỰC HIỆN\n(ký và ghi rõ họ tên)\n(ký và ghi rõ họ tên)\n",
+        "outside_page": []
+      }
+    ],
+    "docx_sha256": "c9379bde841a3af0310bf07d3ca7c2d652483b21f2a9a3dcaab30d7d79bffda2",
+    "pdf_sha256": "f384aeef2e474c9648b71818e7c9658f20814f6840d8242a371b46e37d155e3c",
+    "seven_sections": [
+      "1. GIỚI THIỆU TỔNG QUAN",
+      "2. MỤC TIÊU ĐỀ TÀI",
+      "3. ĐỐI TƯỢNG, PHẠM VI NGHIÊN CỨU",
+      "4. NỘI DUNG NGHIÊN CỨU",
+      "5. KẾT QUẢ DỰ KIẾN CỦA ĐỒ ÁN",
+      "6. KẾ HOẠCH THỰC HIỆN",
+      "7. TÀI LIỆU THAM KHẢO"
+    ],
+    "cover_art_byte_identical": true,
+    "cover_text_preserved": true
+  },
+  "Huong_dan_trinh_bay_RecruitAI": {
+    "pages": 11,
+    "page_checks": [
+      {
+        "page": 1,
+        "characters": 327,
+        "first": "RecruitAI • Tài liệu đối chiếu | 1\nRECRUITAI — HƯỚNG DẪN TRÌNH BÀY\nXây dựng hệ thống tuyển dụng thôn",
+        "last": "9/2026. Nguyên mẫu có kiểm chứng, chưa hoàn thành nghiên cứu. \nSinh viên/GVHD: ........................................\n",
+        "outside_page": []
+      },
+      {
+        "page": 2,
+        "characters": 2558,
+        "first": "RecruitAI • Tài liệu đối chiếu | 2\nA. KIẾN TRÚC VÀ THUẬT TOÁN\nFlask Blueprints, Jinja, CSS/JavaScrip",
+        "last": "g pool, \nablation, latency từng bước, fairness hay kiểm tra bất biến điểm đủ mạnh. Không thể ablate \nembedding chưa có.\n",
+        "outside_page": []
+      },
+      {
+        "page": 3,
+        "characters": 1363,
+        "first": "RecruitAI • Tài liệu đối chiếu | 3\nB. THAO TÁC GIAO DIỆN\n/jobs/new hoặc edit: thêm hàng yêu cầu, nhậ",
+        "last": "m kỹ năng” legacy \ndo provider đề xuất; “met” v2 được backend chuyển 1. Hai cách không phải cùng rubric đã hiệu \nchuẩn.\n",
+        "outside_page": []
+      },
+      {
+        "page": 4,
+        "characters": 2123,
+        "first": "RecruitAI • Tài liệu đối chiếu | 4\nC. MA TRẬN CAM KẾT GỐC — KHÔNG XÓA NGHĨA VỤ\nT01 • §3.3 — React / ",
+        "last": "ID; không tự tách JD, không tự loại.\nDấu vết: static/app.js; services/requirements.py; tests/test_requirement_editor.py\n",
+        "outside_page": []
+      },
+      {
+        "page": 5,
+        "characters": 2243,
+        "first": "RecruitAI • Tài liệu đối chiếu | 5\nT08 • §4 — 4 thành phần gồm ngữ nghĩa riêng; tự chuẩn hóa tiêu ch",
+        "last": "ực thi \nhay độ đồng thuận. Không suy ra hoàn thành từ unit test.\nDấu vết: scripts/evaluate.py; tests/test_evaluation.py\n",
+        "outside_page": []
+      },
+      {
+        "page": 6,
+        "characters": 2333,
+        "first": "RecruitAI • Tài liệu đối chiếu | 6\nT15 • §2, §4 — TF–IDF + cosine làm đường cơ sở so sánh\nĐÃ CÓ base",
+        "last": "n danh. Consent là snapshot, không tự thu hồi \ncác đơn cũ.\nDấu vết: services/ai.py; candidates.py; recruitment.py:62–66\n",
+        "outside_page": []
+      },
+      {
+        "page": 7,
+        "characters": 434,
+        "first": "RecruitAI • Tài liệu đối chiếu | 7\nT22 • §4, §5 — Kiểm thử chức năng/phân quyền và khả năng vận hành",
+        "last": "tor. Không là accuracy/production-ready.\nDấu vết: docs/defense-verification.md; docs/evidence/defense/verification.json\n",
+        "outside_page": []
+      },
+      {
+        "page": 8,
+        "characters": 1877,
+        "first": "RecruitAI • Tài liệu đối chiếu | 8\nD. BẰNG CHỨNG VÀ GIỚI HẠN\nĐã có nguyên mẫu local, quyền sở hữu/CS",
+        "last": "try. Không bảo đảm output tái lập hay toàn request chính xác 100 giây. Key \nserver-side, không mở .env khi trình chiếu.\n",
+        "outside_page": []
+      },
+      {
+        "page": 9,
+        "characters": 1032,
+        "first": "RecruitAI • Tài liệu đối chiếu | 9\nE. KỊCH BẢN DEMO\nBản mới phục vụ http://127.0.0.1:5001; port5000 ",
+        "last": ".\nMở matrix C để trả lời phạm vi hoàn thành; chỉ ra normalization, overlap, nghiên cứu dữ liệu và \nembedding còn thiếu.\n",
+        "outside_page": []
+      },
+      {
+        "page": 10,
+        "characters": 1502,
+        "first": "RecruitAI • Tài liệu đối chiếu | 10\nF. CÂU HỎI BẢO VỆ\nAI nào? Alias combo qua provider tương thích O",
+        "last": "ếu.\nĐã hoàn thành toàn bộ? Chưa. Nguyên mẫu và nhiều kiểm soát đã chạy, nghiên cứu và một số \nxử lý chuyên môn chưa có.\n",
+        "outside_page": []
+      },
+      {
+        "page": 11,
+        "characters": 1919,
+        "first": "RecruitAI • Tài liệu đối chiếu | 11\nG. CHECKLIST BÀN GIAO\nĐiền thông tin bìa; gửi GVHD ma trận T01–T",
+        "last": "rn.feature_extraction.text.TfidfVectorizer; \nsklearn.metrics.pairwise.cosine_similarity — thư viện đường cơ sở thực tế.\n",
+        "outside_page": []
+      }
+    ],
+    "docx_sha256": "04989af7b9a7e175a6080657540fc67a23b3666f557457aab11ddf08727877dc",
+    "pdf_sha256": "55e133dc4055565e58e392ab9b3dbab0297de84a078d8927594dd9878f3968b2"
+  },
+  "traceability_entries": 22
+}

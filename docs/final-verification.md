@@ -1,5 +1,7 @@
 # Final local verification
 
+> Historical record. Current defense pass, requirements-v2 live outcome and regenerated documents: [defense-verification.md](defense-verification.md). Findings below describe their original run, not the current build.
+
 After fixes in f39c05df21a34a4f50953b82765422a6313a078b, parent reran:
 - `.venv/Scripts/python -m pytest -q`: 30 passed in 24.12s.
 - `git diff --check`: passed.

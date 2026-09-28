@@ -39,6 +39,16 @@ def test_requirement_analysis_route(app, monkeypatch):
     assert 'Có bằng chứng đáp ứng' in response.get_data(as_text=True)
 
 
+def test_individual_prompt_disambiguates_jd_quote_source(monkeypatch):
+    from recruitai.services import ai
+    def completion(system, payload, key):
+        assert 'jd_evidence MUST equal the text field of that exact requirements item' in system
+        assert 'Do not quote the separate jd field for jd_evidence' in system
+        return {'requirements':[{'id':'r1','state':'met','evidence':['Python'],'jd_evidence':'Python','reason':'Explicit'}]}
+    monkeypatch.setattr(ai,'completion',completion)
+    ai.assess_individual('Python','Python required.',[{'id':'r1','text':'Python','kind':'mandatory','weight':100,'applicable':True}],'')
+
+
 def test_requirement_contract_and_applicability():
     from recruitai.services.requirements import validate_requirements, assess_requirements, aggregate
     requirements=[{'id':'r1','text':'Python','kind':'mandatory','weight':70,'applicable':True}, {'id':'r2','text':'SQL','kind':'preferred','weight':30,'applicable':False}]

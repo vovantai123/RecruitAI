@@ -1,5 +1,7 @@
 # Kiểm chứng triển khai
 
+> Historical record. Current defense pass, requirements-v2 live outcome and regenerated documents: [defense-verification.md](defense-verification.md). Findings below describe their original run, not the current build.
+
 - `E:/RecruitAI/.venv/Scripts/python -m pytest -q`: **30 passed in 24.39s** sau sửa review.
 - `.venv/Scripts/python -m compileall -q recruitai scripts tests`: exit 0; `git diff --check`: exit 0 (chỉ cảnh báo Git LF/CRLF).
 - Flask-Migrate init/migrate/upgrade: thành công trên SQLite mới; revision `09349116b567`.

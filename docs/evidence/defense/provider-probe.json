@@ -1,0 +1,61 @@
+{
+  "synthetic": true,
+  "real_provider": true,
+  "payload": {
+    "cv": "skills: Python SQL\nexperience: Built REST APIs using Python.\neducation: \nprojects: \ncertifications: ",
+    "jd": "SYNTHETIC JD: Python required. AWS certification preferred. SQL optional. No real recruitment.\nKỹ năng: Python SQL",
+    "requirements": [
+      {
+        "id": "r1",
+        "text": "Python",
+        "kind": "mandatory",
+        "weight": 70,
+        "applicable": true
+      },
+      {
+        "id": "r2",
+        "text": "AWS certification",
+        "kind": "preferred",
+        "weight": 30,
+        "applicable": true
+      },
+      {
+        "id": "r3",
+        "text": "SQL",
+        "kind": "preferred",
+        "weight": 20,
+        "applicable": false
+      }
+    ]
+  },
+  "response": {
+    "requirements": [
+      {
+        "id": "r1",
+        "state": "met",
+        "evidence": [
+          "Built REST APIs using Python."
+        ],
+        "jd_evidence": "Python required.",
+        "reason": "CV nêu rõ đã xây dựng REST API bằng Python, đáp ứng yêu cầu Python."
+      },
+      {
+        "id": "r2",
+        "state": "unknown",
+        "evidence": [],
+        "jd_evidence": "AWS certification preferred.",
+        "reason": "CV không có thông tin xác nhận có hoặc không có chứng chỉ AWS."
+      },
+      {
+        "id": "r3",
+        "state": "met",
+        "evidence": [
+          "skills: Python SQL"
+        ],
+        "jd_evidence": "SQL optional.",
+        "reason": "CV liệt kê SQL trong kỹ năng; yêu cầu này cũng được ghi là không áp dụng."
+      }
+    ]
+  },
+  "validation": "Bằng chứng JD không hợp lệ."
+}
