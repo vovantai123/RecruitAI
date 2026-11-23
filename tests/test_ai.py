@@ -8,6 +8,13 @@ def test_redaction_preserves_professional_year_ranges(years):
     assert redact(source) == source
 
 
+@pytest.mark.parametrize('dates', ['06/2021 - 03/2022', '01/2023 - 12/2024'])
+def test_redaction_preserves_month_year_ranges(dates):
+    from recruitai.services.ai import redact
+    source = f'Data Analyst {dates}'
+    assert redact(source) == source
+
+
 @pytest.mark.parametrize('phone', ['0901234567', '+84 901 234 567', '(212) 555-0123', '090 123 4567', '090.123.4567'])
 def test_redaction_removes_conventional_phones(phone):
     from recruitai.services.ai import redact

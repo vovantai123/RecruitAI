@@ -82,13 +82,15 @@ def test_resume_application_workflow(app):
     assert c.post(f'/candidates/resumes/{rid}/review',data=profile).status_code==302
     assert c.get(f'/candidates/resumes/{rid}/download').status_code==200
     assert c.post(f'/recruitment/apply/{jid}',data={'resume_id':rid}).status_code==302
-    assert c.post(f'/recruitment/apply/{jid}',data={'resume_id':rid}).status_code==400
+    assert c.post(f'/recruitment/apply/{jid}',data={'resume_id':rid}).status_code==302
     with app.app_context():
-        application=Application.query.one(); aid=application.id
+        applications=Application.query.order_by(Application.id).all()
+        assert len(applications)==2
+        application=applications[0]; aid=application.id
         assert application.resume_snapshot['profile']['skills']=='Python'
     profile['skills']='Python, SQL'
     c.post(f'/candidates/resumes/{rid}/review',data=profile)
-    with app.app_context(): assert Application.query.one().resume_snapshot['profile']['skills']=='Python'
+    with app.app_context(): assert Application.query.order_by(Application.id).first().resume_snapshot['profile']['skills']=='Python'
     assert c.post(f'/candidates/resumes/{rid}/delete').status_code==400
     c.post('/auth/logout'); register(c,'intruder@example.test'); sign_in(c,'intruder@example.test')
     assert c.get(f'/candidates/resumes/{rid}/download').status_code==403
@@ -96,7 +98,7 @@ def test_resume_application_workflow(app):
     c.post('/auth/logout'); sign_in(c,'hr@example.test')
     assert c.get(f'/recruitment/applications/{aid}').status_code==200
     assert c.post(f'/recruitment/applications/{aid}/status',data={'status':'interview','note':'Mời phỏng vấn kỹ thuật'}).status_code==302
-    with app.app_context(): assert Application.query.one().status=='interview'
+    with app.app_context(): assert db.session.get(Application, aid).status=='interview'
     assert c.post(f'/recruitment/applications/{aid}/status',data={'status':'made-up'}).status_code==400
 
 

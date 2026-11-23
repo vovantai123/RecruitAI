@@ -1,1 +1,78 @@
-{% extends 'base.html' %}{% block content %}<section class="auth-layout"><div><span class="eyebrow">TUYỂN DỤNG DỰA TRÊN BẰNG CHỨNG</span><h1>Đúng năng lực.<br>Rõ cơ hội.</h1><p class="lead">Việc làm phù hợp bắt đầu từ việc hiểu nhau. Kết nối hồ sơ với yêu cầu thực tế — có bằng chứng, không phỏng đoán.</p><div class="actions"><a class="button" href="/jobs">Khám phá việc làm →</a><a href="/auth/register">Tôi muốn tuyển dụng</a></div></div><div class="panel"><span class="eyebrow">MỘT QUY TRÌNH MINH BẠCH</span><h2 style="margin-top:20px">Hồ sơ của bạn,<br>quyền chủ động của bạn.</h2><hr><h3>01 / Kiểm tra hồ sơ</h3><p>Đọc và chỉnh sửa nội dung CV trước khi ứng tuyển.</p><hr><h3>02 / Hiểu sự phù hợp</h3><p>Đối chiếu kỹ năng, kinh nghiệm và học vấn với yêu cầu vị trí.</p><hr><h3>03 / Theo dõi quyết định</h3><p>Trạng thái ứng tuyển rõ ràng. Nhà tuyển dụng luôn là người quyết định.</p><p class="muted">Phân tích AI chỉ thực hiện khi bạn đồng ý chia sẻ nội dung chuyên môn với nhà cung cấp.</p></div></section>{% endblock %}
+{% extends 'base.html' %}{% block content %}
+<div class="editorial-ticker">
+  <span><i></i> ẤN BẢN TUYỂN DỤNG MINH BẠCH · SỐ #2026</span>
+  <span>KHÔNG HỘP ĐEN · KHÔNG CHẤM ĐIỂM VÔ CĂN CỨ · ẨN DANH PII TRƯỚC KHI PHÂN TÍCH</span>
+</div>
+<section class="hero-home">
+  <div class="hero-copy">
+    <span class="eyebrow">TUYỂN DỤNG DỰA TRÊN BẰNG CHỨNG</span>
+    <h1>Đừng để một con số vô hồn<br><em>phán xét cả hành trình.</em></h1>
+    <p class="lead">RecruitAI biến mỗi bộ hồ sơ thành một bản thẩm định có trích dẫn nguyên văn: ứng viên tự tay xác nhận năng lực, nhà tuyển dụng thấy rõ từng dòng bằng chứng thực tế thay vì những điểm số hộp đen.</p>
+    <div class="actions">
+      <a class="button" href="/jobs">Khám phá việc làm <b>→</b></a>
+      <a class="text-link" href="/auth/register">Tạo tài khoản <b>↗</b></a>
+    </div>
+    <div class="hero-manifesto">
+      <div><strong>100%</strong><span>Trích lục nguyên văn từ CV</span></div>
+      <div><strong>0%</strong><span>Tự động loại ứng viên</span></div>
+      <div><strong>PII-Free</strong><span>Ẩn tên, SĐT & email khi gửi AI</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="profile-card">
+      <span class="dossier-stamp">CON NGƯỜI QUYẾT ĐỊNH</span>
+      <div class="profile-top">
+        <span class="avatar c1">M</span>
+        <div>
+          <strong>Hồ sơ thẩm định #RA-04</strong>
+          <span>Snapshot v1 · Đã ẩn danh tính cá nhân</span>
+        </div>
+        <span class="verified">ĐỦ DỮ LIỆU</span>
+      </div>
+      <div class="match-line">
+        <span>Đối sánh trọng số có bằng chứng</span>
+        <strong>85.0 / 100</strong>
+      </div>
+      <div class="progress"><i></i></div>
+      <div class="dossier-quote">
+        “Xây dựng chatbot hỏi đáp nội bộ theo kiến trúc RAG với LangChain; xử lý dữ liệu bằng pandas, numpy.”
+        <small>✓ TRÍCH NGUYÊN VĂN TỪ MỤC KINH NGHIỆM · ĐÁP ỨNG YÊU CẦU R4</small>
+      </div>
+      <div class="chips">
+        <span>Python · Bắt buộc</span>
+        <span>LangChain / RAG · Ưu tiên</span>
+        <span>SQL · Đã xác minh</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="feature-strip">
+  <div>
+    <span class="step-num">CHƯƠNG 01 · QUYỀN TỰ CHỦ</span>
+    <strong>CV do chính bạn kiểm duyệt</strong>
+    <span>Đọc văn bản từ PDF/DOCX, tự chỉnh sửa hoặc nhờ AI gợi ý từng mục trước khi đóng dấu xác nhận.</span>
+  </div>
+  <div>
+    <span class="step-num">CHƯƠNG 02 · CHỨNG CỨ SỐNG</span>
+    <strong>Mọi nhận định đều có trích dẫn</strong>
+    <span>Hệ thống bắt buộc trích nguyên văn câu chữ trong CV và JD. Thiếu thông tin được ghi nhận là khoảng mở, không bị trừ thành 0 điểm.</span>
+  </div>
+  <div>
+    <span class="step-num">CHƯƠNG 03 · ĐẠO ĐỨC NGHỀ</span>
+    <strong>Con người cầm cân nảy mực</strong>
+    <span>AI chỉ làm trợ lý đọc hồ sơ. Mọi quyết định mời phỏng vấn hay phản hồi đều do nhà tuyển dụng trực tiếp thực hiện.</span>
+  </div>
+</section>
+<section class="manifesto-grid">
+  <div class="manifesto-card">
+    <span class="eyebrow">CÁCH TIẾP CẬN CŨ</span>
+    <h2>Sàng lọc kiểu “Hộp đen”</h2>
+    <p class="muted">Các công cụ ATS truyền thống thường chấm một con số chung chung, tự động đánh trượt ứng viên khi thiếu từ khóa và giữ lại thông tin nhạy cảm gây thiên kiến vô thức.</p>
+  </div>
+  <div class="manifesto-card contrast">
+    <span class="eyebrow">TRIẾT LÝ RECRUITAI</span>
+    <h2>Thẩm định kiểu “Hồ sơ Mở”</h2>
+    <p>Tách biệt rõ độ tương đồng từ vựng (TF-IDF cục bộ) và đánh giá theo từng yêu cầu bắt buộc/ưu tiên. Thay đổi JD tự động đánh dấu bản phân tích cũ cần thẩm định lại.</p>
+  </div>
+</section>
+{% endblock %}

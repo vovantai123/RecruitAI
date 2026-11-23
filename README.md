@@ -24,7 +24,7 @@ Tùy chọn tạo `.env` từ `.env.example`, không ghi đè `.env` đang có. 
 3. Kiểm tra văn bản; nhập các mục chuyên môn thủ công hoặc đồng ý trích xuất AI. Mọi trường trích xuất đều cần kiểm tra/xác nhận.
 4. Chọn đồng ý AI nếu muốn nhà tuyển dụng đối chiếu bằng combo. Việc ứng tuyển thủ công không bắt buộc đồng ý AI.
 5. Vào chi tiết việc làm, chọn CV đã xác nhận, gửi đơn. Mỗi người chỉ nộp một đơn/vị trí. Hồ sơ lưu snapshot, thay đổi CV sau này không sửa đơn cũ.
-6. Nhà tuyển dụng mở hàng đợi, xem bằng chứng, phân tích nếu có consent; đổi trạng thái và ghi chú. Không tự động loại ứng viên.
+6. Nhà tuyển dụng mở hàng đợi, tìm kiếm ứng viên theo tên, email hoặc nội dung chuyên môn, xem bằng chứng, phân tích nếu có consent; đổi trạng thái và ghi chú. Không tự động loại ứng viên.
 7. Lịch sử phân tích lưu model, prompt version, JD/CV, trọng số, thời gian UTC. Sửa JD làm đánh dấu kết quả cũ cần đánh giá lại.
 
 ## Quản trị

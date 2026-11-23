@@ -43,3 +43,4 @@ document.querySelectorAll('textarea[name="requirements_json"]').forEach(source =
   sync();
 });
 document.querySelectorAll('form[data-busy]').forEach(form=>form.addEventListener('submit',()=>{const button=form.querySelector('button[type="submit"],button:not([type])');if(button){button.disabled=true;button.textContent='Đang xử lý… Vui lòng chờ';}}));document.querySelectorAll('form[data-confirm]').forEach(form=>form.addEventListener('submit',event=>{if(!confirm(form.dataset.confirm))event.preventDefault();}));
+document.querySelectorAll('.dropzone input[type=file]').forEach(i=>i.addEventListener('change',()=>{const l=i.closest('.dropzone').querySelector('[data-file-label]');if(l&&i.files[0]){l.textContent=i.files[0].name;i.closest('.dropzone').classList.add('has-file');}}));

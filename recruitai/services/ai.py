@@ -1,5 +1,6 @@
 import json
 import re
+import time
 import requests
 
 BASE_URL='https://openai.clawcode.one/v1'
@@ -23,12 +24,20 @@ def validate_extraction(data, source):
 
 def completion(system, payload, key):
     if not key: raise AIError('Chưa cấu hình OPENAI_API_KEY. Liên hệ quản trị hoặc nhập hồ sơ thủ công.')
-    try:
-        response=requests.post(BASE_URL+'/chat/completions',headers={'Authorization':'Bearer '+key},json={'model':MODEL,'messages':[{'role':'system','content':system},{'role':'user','content':json.dumps(payload,ensure_ascii=False)}],'temperature':0,'response_format':{'type':'json_object'}},timeout=(10,90))
-        response.raise_for_status()
-        return json.loads(response.json()['choices'][0]['message']['content'])
-    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError):
-        raise AIError('Dịch vụ AI chưa trả kết quả hợp lệ. Kiểm tra kết nối/cấu hình và thử lại; không có điểm được tạo.') from None
+    request_data={'model':MODEL,'messages':[{'role':'system','content':system},{'role':'user','content':json.dumps(payload,ensure_ascii=False)}],'temperature':0,'response_format':{'type':'json_object'}}
+    last_error=None
+    for attempt in range(3):
+        try:
+            response=requests.post(BASE_URL+'/chat/completions',headers={'Authorization':'Bearer '+key},json=request_data,timeout=(10,90))
+            response.raise_for_status()
+            return json.loads(response.json()['choices'][0]['message']['content'])
+        except requests.RequestException as exc:
+            last_error=exc
+        except (ValueError, KeyError, IndexError, TypeError):
+            last_error=True
+        if attempt < 2:
+            time.sleep(2 ** attempt)
+    raise AIError('Dịch vụ AI không phản hồi hợp lệ sau 3 lần thử. Hệ thống đã tự thử lại; bạn có thể mở lại hồ sơ để xem trạng thái.') from None
 
 
 def redact(text, identities=()):
@@ -37,7 +46,7 @@ def redact(text, identities=()):
     text=re.sub(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}','[email đã ẩn]',text)
     # A pair of professional years is not a telephone number.
     text=re.sub(r'(?<!\w)(?:\+?\d[\d .()-]{7,}\d)(?!\w)',
-                lambda match: match[0] if re.fullmatch(r'(?:19|20)\d{2} *- *(?:19|20)\d{2}',match[0]) else '[số đã ẩn]',text)
+                lambda match: match[0] if re.fullmatch(r'(?:19|20)\d{2} *- *(?:19|20)\d{2}',match[0]) or sum(c.isdigit() for c in match[0])<9 else '[số đã ẩn]',text)
     text=re.sub(r'https?://\S+','[liên kết đã ẩn]',text)
     text=re.sub(r'(?im)^[^\S\r\n]*(?:họ tên|họ và tên|name|full name|địa chỉ|address|ngày sinh|date of birth|giới tính|gender)\s*[:：].*$', '[thông tin cá nhân đã ẩn]', text)
     return text

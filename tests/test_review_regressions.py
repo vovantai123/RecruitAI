@@ -77,6 +77,37 @@ def assessment():
             'strengths': [], 'gaps': [], 'unknowns': []}
 
 
+def test_recruiter_candidate_search(app):
+    from recruitai.extensions import db
+    from recruitai.models import Application, Resume, User
+    client, _, jid, _ = seed_application(app)
+    with app.app_context():
+        first = User.query.filter_by(email='candidate@example.test').one()
+        first.name = 'Lê Văn An'
+        other = User(name='Trần Thị Bình', email='binh@example.test', password_hash='x', role='candidate')
+        db.session.add(other)
+        db.session.flush()
+        profile = {'skills': 'Java Spring', 'experience': 'Backend', 'education': 'Cử nhân'}
+        resume = Resume(owner_id=other.id, original_name='cv-binh.pdf', stored_name='fake-binh.pdf',
+                        text='\n'.join(profile.values()), profile=profile, confirmed=True)
+        db.session.add(resume)
+        db.session.flush()
+        db.session.add(Application(job_id=jid, candidate_id=other.id, resume_id=resume.id,
+                                   resume_snapshot={'profile': profile, 'consent': True, 'version': 1}))
+        db.session.commit()
+    queue = client.get('/recruitment/applications').data
+    assert 'Lê Văn An'.encode() in queue and 'Trần Thị Bình'.encode() in queue
+    by_name = client.get('/recruitment/applications', query_string={'q': 'Trần Thị'}).data
+    assert 'Trần Thị Bình'.encode() in by_name
+    assert 'Lê Văn An'.encode() not in by_name
+    by_skill = client.get('/recruitment/applications', query_string={'q': 'Java Spring'}).data
+    assert 'Trần Thị Bình'.encode() in by_skill
+    assert 'Lê Văn An'.encode() not in by_skill
+    by_other_skill = client.get('/recruitment/applications', query_string={'q': 'Python'}).data
+    assert 'Lê Văn An'.encode() in by_other_skill
+    assert 'Trần Thị Bình'.encode() not in by_other_skill
+
+
 def test_analysis_uses_snapshot_when_job_changes_after_commit(app, monkeypatch):
     from sqlalchemy import event, update
     from sqlalchemy.orm import Session

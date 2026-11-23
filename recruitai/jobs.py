@@ -13,7 +13,7 @@ def listing():
     location = request.args.get('location','').strip()[:150]
     if q: query = query.filter(db.or_(Job.title.ilike('%'+q+'%'),Job.skills.ilike('%'+q+'%'),Job.company.ilike('%'+q+'%')))
     if location: query = query.filter(Job.location.ilike('%'+location+'%'))
-    return render_template('jobs.html', jobs=query.order_by(Job.created_at.desc()).all(), q=q, location=location)
+    return render_template('jobs_v2.html', jobs=query.order_by(Job.created_at.desc()).all(), q=q, location=location)
 
 @bp.get('/<int:jid>')
 def detail(jid):

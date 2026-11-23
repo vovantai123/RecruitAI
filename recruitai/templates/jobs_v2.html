@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<section class="jobs-hero">
+  <div class="jobs-hero-copy"><span class="pill-tag">{{ jobs|length }} vị trí đang mở · Bảng tin minh bạch</span><h1>Tìm công việc <em>đáng để theo đuổi.</em></h1><p class="lead">Mỗi tin tuyển dụng công khai rõ tiêu chí và trọng số đánh giá — giúp bạn biết chính xác điều gì thực sự quan trọng trước khi gửi hồ sơ.</p></div>
+  <form class="job-search" method="get"><label><span class="sr">Từ khóa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input name="q" value="{{ q }}" placeholder="Vị trí, kỹ năng hoặc công ty"></label><label><span class="sr">Địa điểm</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><input name="location" value="{{ location }}" placeholder="Hà Nội, TP.HCM, từ xa..."></label><button>Tìm việc</button></form>
+  <div class="quick-tags">{% for t in ['Python','AI','SQL','Data Analyst','LLM','Power BI'] %}<a href="/jobs?q={{ t|urlencode }}">#{{ t }}</a>{% endfor %}</div>
+</section>
+<div class="section-heading"><div><h2>{% if q or location %}Kết quả tìm kiếm{% else %}Ấn bản việc làm mới nhất{% endif %}</h2><span class="muted">{{ jobs|length }} vị trí phù hợp{% if q %} với “{{ q }}”{% endif %}</span></div>{% if q or location %}<a class="button ghost-dark" href="/jobs">Xóa bộ lọc</a>{% endif %}</div>
+<div class="job-list">{% for job in jobs %}<article class="job-card">
+  <span class="company-mark c{{ job.company|length % 6 }}">{{ job.company[:1] }}</span>
+  <div class="job-body"><h2><a href="/jobs/{{ job.id }}">{{ job.title }}</a></h2><div class="job-company">{{ job.company }} · Mã tin #{{ job.id }}</div>
+    <div class="job-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>{{ job.location }}</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Toàn thời gian</span>{% if job.requirements %}<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>{{ job.requirements|length }} yêu cầu cụ thể</span>{% endif %}</div>
+    <div class="skill-chips">{% for skill in (job.skills or '').split(',') if skill.strip() %}{% if loop.index <= 6 %}<span>{{ skill.strip() }}</span>{% endif %}{% endfor %}</div></div>
+  <div class="job-side"><span class="badge s-accepted">Đang tuyển</span><span class="job-date">{{ (job.created_at + timedelta(hours=7)).strftime('%d/%m/%Y') if job.created_at else '' }}</span><span class="job-cta">Mở hồ sơ tin →</span></div>
+</article>{% else %}<div class="empty"><h2>Chưa có vị trí phù hợp</h2><p>Thử từ khóa khác hoặc quay lại khi nhà tuyển dụng đăng tin mới.</p><a class="button" href="/jobs">Xem tất cả vị trí</a></div>{% endfor %}</div>
+{% endblock %}

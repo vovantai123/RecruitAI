@@ -49,7 +49,7 @@ def table(d,headers,rows,widths=None):
 
 def footer(d):
     sec=d.sections[-1]; sec.different_first_page_header_footer=False; sec.footer.is_linked_to_previous=False
-    para=sec.footer.paragraphs[0]; para.text='RecruitAI • Tài liệu đối chiếu | '; para.alignment=WD_ALIGN_PARAGRAPH.CENTER
+    para=sec.footer.paragraphs[0]; para.text=''; para.alignment=WD_ALIGN_PARAGRAPH.CENTER
     f=OxmlElement('w:fldSimple'); f.set(qn('w:instr'),'PAGE'); para._p.append(f)
 
 from current_content import UPDATES, PROPOSAL, GUIDE

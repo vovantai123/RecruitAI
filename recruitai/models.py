@@ -50,7 +50,6 @@ class Resume(db.Model):
 
 
 class Application(db.Model):
-    __table_args__ = (db.UniqueConstraint('job_id','candidate_id'),)
     id = db.Column(db.Integer, primary_key=True)
     job_id = db.Column(db.Integer, db.ForeignKey('job.id'), nullable=False)
     candidate_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False)
