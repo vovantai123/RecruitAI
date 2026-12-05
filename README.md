@@ -1,18 +1,18 @@
 # RecruitAI
 
-Website đồ án Flask/Jinja2 tiếng Việt, chạy local bằng Waitress. Nguồn: `E:/RecruitAI`.
+Website đồ án Flask/Jinja2 tiếng Việt, chạy local bằng Waitress.
 
 ## Chạy trên Windows / Python 3.11
 
 ```bat
-cd /d E:\RecruitAI
+cd /d <thư mục mã nguồn RecruitAI>
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m flask --app recruitai db upgrade
 .venv\Scripts\python run.py
 ```
 
-Hoặc mở `start.bat` sau khi đã cài dependencies. URL: http://127.0.0.1:5000. Chỉ bind loopback; debug tắt. Biến `PORT` đổi cổng.
+Hoặc mở `start.bat` (hoặc `start_demo.bat` để tự mở trình duyệt khi trình bày) sau khi đã cài dependencies. URL: http://127.0.0.1:5000. Chỉ bind loopback; debug tắt. Biến `PORT` đổi cổng.
 
 Tùy chọn tạo `.env` từ `.env.example`, không ghi đè `.env` đang có. `OPENAI_API_KEY` đọc phía server; API cố định `https://openai.clawcode.one/v1`, model chính xác `combo`. Không có key vẫn đăng ký, đăng tin, đọc CV, xác nhận thủ công, ứng tuyển và ra quyết định được. Các nút AI báo lỗi có kiểm soát, không tạo điểm giả. Khởi động lại server sau khi thay đổi biến môi trường.
 
@@ -54,7 +54,7 @@ Kiểm chứng trình duyệt với dữ liệu tổng hợp (tạo tài khoản
 - Flask-WTF CSRF mọi POST, password hash Werkzeug, ownership server-side, CV tên ngẫu nhiên ngoài static, tải xuống dạng attachment.
 - PDF khóa/ảnh, DOCX hỏng/zip expansion >20 MB, văn bản quá dài đều bị từ chối. Không OCR; không quét malware chuyên dụng.
 - Loại email/điện thoại/liên kết và danh tính nhận diện được trước gửi AI; **không bảo đảm ẩn danh hoàn toàn**. CV/JD không đáng tin được đóng gói thành dữ liệu, không tools. Prompt injection không thể được bảo đảm loại bỏ hoàn toàn; mọi kết quả phải được con người kiểm tra.
-- Kiểm tra JSON, đúng tiêu chí, điểm hữu hạn 0–100 và bằng chứng nguyên văn. Thiếu dữ liệu tạo khoảng điểm; không coi là thất bại. Backend tính tổng. Timeout connect/read 10/90 giây; thử lại do người dùng, không retry tự động.
+- Kiểm tra JSON, đúng tiêu chí, điểm hữu hạn 0–100 và bằng chứng nguyên văn. Thiếu dữ liệu tạo khoảng điểm; không coi là thất bại. Backend tính tổng. Timeout connect/read 10/90 giây; lỗi mạng hoặc JSON hỏng được tự gửi lại tối đa 3 lần (chờ 1 s, 2 s); kết quả sai cấu trúc bị từ chối ngay, không gửi lại.
 - Một request AI chạy đồng bộ. Nếu server bị dừng giữa chừng bản ghi có thể còn `processing`; có thể gửi lần đánh giá mới. Chưa có worker queue/rate limiting/password reset/email.
 - Không xóa CV đã gắn đơn để giữ truy vết. Yêu cầu xóa dữ liệu liên quan cần quản trị xử lý có chủ đích; chưa có workflow xóa toàn tài khoản.
 - Chưa có bộ nhãn thực tế; không tuyên bố hiệu quả nghiên cứu. API live chỉ được xác nhận sau kiểm thử riêng có credential.

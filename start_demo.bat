@@ -1,5 +1,5 @@
 @echo off
-cd /d E:\RecruitAI
+cd /d "%~dp0"
 echo === RecruitAI - che do trinh bay demo ===
 echo Dang kiem tra co so du lieu...
 .venv\Scripts\python.exe -m flask --app recruitai db upgrade

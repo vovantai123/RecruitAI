@@ -8,3 +8,11 @@ __pycache__/
 .pytest_cache/
 uploads/
 *.log
+
+# Tệp tạm của pytest, Word, LibreOffice, video demo và cấu hình riêng của công cụ
+.pytest_tmp*/
+~$*
+docs/deliverables/lo_template_profile/
+docs/deliverables/*.before-cover.docx
+docs/deliverables/demo/
+.claude/
