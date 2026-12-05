@@ -1,0 +1,148 @@
+[
+ {
+  "job": "Junior AI Application Dev (Machine Learning, Python, LLM)",
+  "job_id": 9,
+  "application": 9,
+  "candidate": "Nguyễn Thị Mai",
+  "tfidf": 14.93,
+  "lower": 45.0,
+  "upper": 100.0,
+  "total": null,
+  "state": "Chưa đủ dữ liệu",
+  "states": [
+   "met",
+   "met",
+   "unknown",
+   "unknown",
+   "unknown",
+   "unknown"
+  ],
+  "attempts": [
+   "failed",
+   "failed",
+   "complete",
+   "failed",
+   "failed",
+   "failed"
+  ]
+ },
+ {
+  "job": "Junior AI Application Dev (Machine Learning, Python, LLM)",
+  "job_id": 9,
+  "application": 10,
+  "candidate": "Trần Quốc Bảo",
+  "tfidf": 6.5,
+  "lower": 20.0,
+  "upper": 80.0,
+  "total": null,
+  "state": "Chưa đủ dữ liệu",
+  "states": [
+   "unknown",
+   "not_met",
+   "met",
+   "unknown",
+   "unknown",
+   "unknown"
+  ],
+  "attempts": [
+   "complete",
+   "failed",
+   "failed"
+  ]
+ },
+ {
+  "job": "Junior AI Application Dev (Machine Learning, Python, LLM)",
+  "job_id": 9,
+  "application": 11,
+  "candidate": "Lê Phương Anh",
+  "tfidf": 14.81,
+  "lower": 20.0,
+  "upper": 100.0,
+  "total": null,
+  "state": "Chưa đủ dữ liệu",
+  "states": [
+   "unknown",
+   "unknown",
+   "met",
+   "unknown",
+   "unknown",
+   "unknown"
+  ],
+  "attempts": [
+   "complete",
+   "failed",
+   "failed"
+  ]
+ },
+ {
+  "job": "Junior AI Application Dev (Machine Learning, Python, LLM)",
+  "job_id": 9,
+  "application": 18,
+  "candidate": "Nguyễn Thị Mai",
+  "tfidf": 14.93,
+  "lower": 45.0,
+  "upper": 100.0,
+  "total": null,
+  "state": "Chưa đủ dữ liệu",
+  "states": [
+   "met",
+   "met",
+   "unknown",
+   "unknown",
+   "unknown",
+   "unknown"
+  ],
+  "attempts": [
+   "complete"
+  ]
+ },
+ {
+  "job": "[HN] Data Analyst (Up to 1000$)",
+  "job_id": 10,
+  "application": 12,
+  "candidate": "Lê Phương Anh",
+  "tfidf": 27.37,
+  "lower": 60.25,
+  "upper": 85.25,
+  "total": null,
+  "state": "Chưa đủ dữ liệu",
+  "states": [],
+  "attempts": [
+   "complete",
+   "failed",
+   "failed"
+  ]
+ },
+ {
+  "job": "[HN] Data Analyst (Up to 1000$)",
+  "job_id": 10,
+  "application": 13,
+  "candidate": "Nguyễn Thị Mai",
+  "tfidf": 10.24,
+  "lower": 55.5,
+  "upper": 55.5,
+  "total": 55.5,
+  "state": "Đủ dữ liệu",
+  "states": [],
+  "attempts": [
+   "complete",
+   "failed",
+   "failed"
+  ]
+ },
+ {
+  "job": "[HN] Data Analyst (Up to 1000$)",
+  "job_id": 10,
+  "application": 15,
+  "candidate": "Nguyễn Thị Mai",
+  "tfidf": 10.24,
+  "lower": null,
+  "upper": null,
+  "total": null,
+  "state": "Chưa có kết quả hợp lệ",
+  "states": [],
+  "attempts": [
+   "failed"
+  ]
+ }
+]
